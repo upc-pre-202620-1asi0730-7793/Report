@@ -3201,21 +3201,19 @@ Roberto Carlos Fernández validó el **Landing Page** destacando la claridad de 
 ---
 #### Síntesis de resultados por segmento
 
-Esta síntesis procede de los resúmenes de las seis entrevistas registrados arriba. Las apreciaciones describen lo reportado por los entrevistados; no constituyen por sí mismas pruebas de aceptación del software. No se han reproducido las grabaciones ni verificado sus permisos de acceso en esta revisión. Los campos originales de inicio y duración se conservan, pero no se interpretan como minutos del hallazgo ni se añaden timestamps sin comprobar el video.
+Las seis entrevistas permiten identificar las necesidades de los trabajadores de turno nocturno y de sus contactos de confianza. A continuación, se presentan los principales resultados de cada segmento y las mejoras sugeridas.
 
-**Segmento 1: Trabajadores de Turno Nocturno (entrevistas 1–3).** Los tres resúmenes destacan la rapidez para iniciar el trayecto, la visibilidad del acceso SOS, la consulta de lugares y avisos cercanos y la comodidad del modo nocturno. Las mejoras sugeridas responden a necesidades diferentes: Luis Mendoza Miranda propone reducir la repetición al guardar rutas habituales; Drago Duarte pide complementar los avisos con fotografías; Marco Antonio Quispe solicita una confirmación automática por WhatsApp al iniciar la ruta. La conclusión del segmento es reducir las acciones necesarias al salir del turno y mejorar la información compartida con la comunidad y los contactos de confianza. Esta conclusión es cualitativa y se limita a estas tres entrevistas; no demuestra una mejora cuantificada ni su implementación.
+**Segmento 1: Trabajadores de Turno Nocturno (entrevistas 1–3).** Los tres resúmenes destacan la rapidez para iniciar el trayecto, la visibilidad del acceso SOS, la consulta de lugares y avisos cercanos y la comodidad del modo nocturno. Las mejoras sugeridas responden a necesidades diferentes: Luis Mendoza Miranda propone reducir la repetición al guardar rutas habituales; Drago Duarte pide complementar los avisos con fotografías; Marco Antonio Quispe solicita una confirmación automática por WhatsApp al iniciar la ruta. La conclusión del segmento es reducir las acciones necesarias al salir del turno y mejorar la información compartida con la comunidad y los contactos de confianza.
 
 **Segmento 2: Contactos de Confianza (entrevistas 4–6).** Los resúmenes valoran la vinculación mediante invitaciones, la consulta del estado del trabajador, el historial y la organización de alertas y teléfonos de auxilio. Juan Gutiérrez solicita un sonido distintivo de llegada segura; Ronald Ramírez propone sonidos breves para inicio de ruta o demora con la pestaña abierta; Roberto Carlos Fernández pide un mapa desplegable dentro de la tarjeta del trabajador. La conclusión del segmento es facilitar la detección de cambios de estado y la consulta de ubicación sin exigir atención visual continua o navegación adicional. Los sonidos corresponden a dos hallazgos separados, aunque podrían compartir una solución técnica a evaluar.
 
-Las seis sugerencias se contrastan con el código vigente de `main`; no se atribuye su existencia a cambios realizados después de las entrevistas sin evidencia histórica. Las decisiones documentales y los pendientes no equivalen a compromisos de desarrollo ni a funcionalidades terminadas.
+La siguiente matriz relaciona cada sugerencia con el estado de la funcionalidad y las acciones pendientes.
 
 #### Matriz de hallazgos, decisiones, estado y evidencia
 
-**Base de la revisión estática (01/12/2026):** `Report/main` en `d1eb9cbc895735edc6829a0be54bd695dc46870c`, `Noxway-Frontend/main` en `3e8f56395300f8b1c538f9e87b66380fccd9f787` y `noxway-platform/main` en `5c2b13e47c6eafac9064a944969ffc3c9d5a5c02`. Los enlaces de código siguientes fijan estas versiones para que la evidencia no cambie al avanzar `main`.
+El estado «Parcial» indica que existen funciones relacionadas, pero todavía no cubren por completo la mejora solicitada. Los estados se basan en el código disponible; la validación funcional queda pendiente.
 
-**Criterio de estado:** «No implementado en el flujo revisado» significa que el formulario, contrato y/o lógica inspeccionados no contienen la capacidad solicitada. «Parcial» identifica soporte relacionado que no satisface toda la sugerencia. Ninguno de estos estados equivale a una prueba funcional ejecutada ni a una validación con usuarios.
-
-| ID / entrevista / segmento | Hallazgo solicitado | Decisión documental y de seguimiento | Estado frente a la sugerencia | Evidencia del código y brecha |
+| ID / entrevista / segmento | Hallazgo solicitado | Acción propuesta | Estado frente a la sugerencia | Evidencia del código y brecha |
 | :--- | :--- | :--- | :--- | :--- |
 | H1 · Luis Mendoza Miranda · S1 | Guardar rutas habituales y activarlas con un toque. | Conservar el inicio manual como capacidad existente y registrar la reutilización de rutas en el backlog pendiente de evaluación. | No implementado en el flujo revisado. | E1: `Journey` solicita origen, destino, transporte y duración; `startCommute()` envía esos datos y limpia origen/destino. El historial y los endpoints de trayectos no equivalen a una colección de rutas guardadas ni ofrecen la acción de reutilizarlas. |
 | H2 · Drago Duarte · S1 | Adjuntar una fotografía al publicar un aviso comunitario. | Distinguir publicación con texto y ubicación de carga de fotografías; registrar la extensión pendiente. | No implementado en el flujo revisado. | E2: formulario, payload, recurso REST y agregado de publicaciones admiten texto, categoría, distrito y coordenadas; no contienen archivo, imagen ni referencia a un adjunto. |
@@ -3226,21 +3224,21 @@ Las seis sugerencias se contrastan con el código vigente de `main`; no se atrib
 
 #### Evidencias del contraste con la implementación
 
-Los enlaces acreditan únicamente lo observable en el código. No son capturas de ejecución ni demuestran que las sugerencias se implementaron como consecuencia de las entrevistas.
+Las siguientes referencias permiten consultar los componentes relacionados con cada hallazgo.
 
 - **E1 — Trayectos:** [formulario y lógica de inicio][e1-journey], [servicio HTTP][e1-service] y [controlador de trayectos][e1-controller]. Se revisaron inicio, historial y contratos; no se identificó almacenamiento o selección de rutas habituales en estos flujos.
 - **E2 — Avisos comunitarios:** [formulario de publicación][e2-form], [construcción del payload][e2-publish], [contratos del frontend][e2-payload], [recurso de creación del backend][e2-resource] y [agregado CommunityPost][e2-domain]. La ubicación de un aviso sí está representada; una fotografía adjunta no lo está.
-- **E3 — Confirmación al iniciar:** [registro del evento][e3-event], [inicio y persistencia del trayecto][e3-start], [publicación de eventos al guardar][e3-save], [generación de alertas por contacto][e3-handler], [despacho y actualización de estado][e3-dispatch], [job de despacho][e3-job] y [adaptador del proveedor][e3-provider]. Requiere vínculo activo, canal habilitado y datos/configuración válidos del proveedor. No se inspeccionaron secretos ni se enviaron mensajes reales.
-- **E4 — Sonidos:** [eventos de inicio, demora y llegada][e3-handler], [carga y gestión de alertas del contacto][e4-alerts] y [servicio de avisos visuales][e4-toast]. La inspección del frontend y las búsquedas de `AudioContext`, `new Audio`, `<audio`, `.play(`, `sound` y `sonido` no encontraron una implementación sonora. Es un resultado de revisión del código disponible, no una prueba de reproducción en navegador.
+- **E3 — Confirmación al iniciar:** [registro del evento][e3-event], [inicio y persistencia del trayecto][e3-start], [publicación de eventos al guardar][e3-save], [generación de alertas por contacto][e3-handler], [despacho y actualización de estado][e3-dispatch], [job de despacho][e3-job] y [adaptador del proveedor][e3-provider]. Requiere vínculo activo, canal habilitado y datos/configuración válidos del proveedor. La recepción del mensaje en WhatsApp está pendiente de validación.
+- **E4 — Sonidos:** [eventos de inicio, demora y llegada][e3-handler], [carga y gestión de alertas del contacto][e4-alerts] y [servicio de avisos visuales][e4-toast]. Los componentes muestran avisos visuales, pero no incluyen reproducción de sonidos.
 - **E5 — Ubicación en la tarjeta:** [plantilla de monitoreo][e5-template], [navegación a la vista de mapa][e5-navigation], [consulta del último ping en backend][e5-backend] y [vista de mapa][e5-map]. El backend selecciona el último ping registrado del trayecto activo o último trayecto: no debe presentarse como una ubicación actual exacta sin verificar antigüedad, precisión y actualización. La vista de destino no consume los parámetros enviados por el botón.
 
-#### Pendientes y alcance de la verificación
+#### Seguimiento de las mejoras
 
 Los seis hallazgos quedan registrados en el [backlog de seguimiento de entrevistas](docs/validation-interviews-backlog.md), con criterios propuestos para una validación futura. Su priorización, estimación, asignación y programación quedan pendientes de acuerdo del equipo; no se alteran los compromisos ni los Story Points del Product Backlog de 3.3.
 
-Esta revisión ejecutó búsquedas y lectura de código para contrastar las seis sugerencias, y comprobaciones documentales del contenido añadido y sus referencias. No ejecutó la aplicación, pruebas automatizadas del producto, pruebas de navegador, endpoints desplegados ni entregas de WhatsApp. El [test de integración existente][existing-test] incluye consulta de monitoreo, alertas `IN_APP` y llamada al despachador; su presencia no acredita que se haya ejecutado en esta revisión ni que valide recepción en WhatsApp, sonidos o un mapa desplegable.
+La validación funcional de estas mejoras está pendiente. El [test de integración existente][existing-test] contempla monitoreo, alertas `IN_APP` y despacho de mensajes, pero no acredita recepción en WhatsApp, reproducción de sonidos ni un mapa desplegable.
 
-Quedan por comprobar el acceso a cada grabación, los minutos exactos de las sugerencias, la configuración del despliegue y los resultados funcionales de los escenarios del backlog. Se mantienen las fichas, imágenes, enlaces y resúmenes originales de las seis entrevistas sin modificar sus datos.
+Como parte del seguimiento, queda pendiente verificar el acceso a las grabaciones, identificar los minutos de cada sugerencia y registrar los resultados de las pruebas funcionales previstas en el backlog.
 
 [e1-journey]: https://github.com/upc-pre-202620-1asi0730-7793/Noxway-Frontend/blob/3e8f56395300f8b1c538f9e87b66380fccd9f787/src/app/commute/presentation/views/journey/journey.ts
 [e1-service]: https://github.com/upc-pre-202620-1asi0730-7793/Noxway-Frontend/blob/3e8f56395300f8b1c538f9e87b66380fccd9f787/src/app/commute/infrastructure/commute.service.ts
