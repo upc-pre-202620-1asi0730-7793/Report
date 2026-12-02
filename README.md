@@ -3222,18 +3222,6 @@ La siguiente tabla relaciona las sugerencias de las entrevistas con las funcione
 | Ronald Ramírez — Segmento 2 | Desea reconocer los avisos de inicio y demora mientras mantiene abierta la página. | Incorporar sonidos breves al recibir nuevas alertas de inicio de ruta o demora. | Pendiente de implementación. | Se generan alertas de inicio y demora, pero la vista no reproduce sonidos ni incorpora la actualización continua necesaria para este comportamiento. |
 | Roberto Carlos Fernández — Segmento 2 | Necesita consultar la ubicación del trabajador dentro de su tarjeta de monitoreo. | Incorporar un mapa desplegable en la tarjeta y revisar la visualización de la ubicación registrada. | Parcial; mapa desplegable pendiente. | La tarjeta muestra las últimas coordenadas registradas y un botón para abrir otra vista de mapa. No contiene un mapa desplegable y la vista de destino no utiliza las coordenadas enviadas para centrar la ubicación del trabajador. |
 
-#### Mejoras pendientes de evaluación
-
-Las propuestas se incorporan como pendientes para la siguiente revisión del Product Backlog. Su prioridad y alcance deberán definirse según las necesidades de ambos segmentos y el esfuerzo de desarrollo. La solicitud de WhatsApp requiere comprobar el mecanismo de envío existente; las demás propuestas necesitan completar o ampliar las funciones descritas en la tabla.
-
-Para evaluar las rutas habituales, se deberá comprobar que una ruta guardada pueda recuperarse e iniciarse sin volver a ingresar sus datos. En los avisos comunitarios, se deberá verificar que la fotografía pueda publicarse y consultarse junto con el texto y la ubicación, incluyendo el manejo de errores de carga.
-
-En WhatsApp, la comprobación deberá incluir la recepción del mensaje por un contacto de prueba autorizado al iniciar el trayecto, sin que tenga que abrir el portal. Para los sonidos, se deberá verificar que una alerta nueva de llegada, inicio o demora produzca el aviso correspondiente, que las alertas antiguas no vuelvan a sonar y que el usuario pueda desactivar el audio.
-
-En el mapa desplegable, se deberá comprobar que cada tarjeta muestre la última ubicación registrada del trabajador correspondiente, permita expandir y cerrar el mapa sin salir del monitoreo e indique cuándo no exista una ubicación disponible. También será necesario mostrar la antigüedad del registro para distinguirlo de una ubicación actualizada.
-
-Estas comprobaciones quedan pendientes y no se presentan como resultados obtenidos. Asimismo, falta verificar el acceso a las grabaciones y registrar el minuto en que aparece cada sugerencia. Los tiempos de inicio y duración de las entrevistas no identifican por sí solos esos momentos.
-
 ### 5.3.3. Evaluaciones según heurísticas
 
 A continuación, se presenta la consolidación de la evaluación heurística de Usabilidad, Arquitectura de Información y Diseño Inclusivo derivada de las sesiones de validación.
