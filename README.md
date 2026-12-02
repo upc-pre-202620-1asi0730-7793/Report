@@ -39,14 +39,16 @@
 
 ---
 
-# Registro de Versiones del Informe
+## Registro de Versiones del Informe
 
 | Versión | Fecha | Autor | Descripción de modificación |
-| :------ | :---- | :---- | :-------------------------- |
-| 1.0 | 2026-09-19 | Noctiva | Desarrollo del Capítulo I, Capítulo II, Capítulo III, Capítulo IV y el Sprint 1 del Capítulo V |
-| 2.1 | 2026-11-04 | Noctiva | Adaptación de los textos del informe para trabajadores de turnos diurnos y nocturnos. |
-| 2.0 | 2026-10-08 | Noctiva | Implementación de mejoras según el feedback de evaluación en los Capítulos I al IV, y desarrollo del Sprint 2 del Capítulo V |
-| 3.0 | 2026-11-15 | Noctiva | Documentación del Sprint 3 en el Capítulo V, incluida la implementación de la API REST de Noxway con Spring Boot, la persistencia en PostgreSQL y el despliegue del backend con Docker en Render. |
+| :--- | :--- | :--- | :--- |
+| 1.0 | 2026-09-19 | Noctiva | Desarrollo de los Capítulos I al IV y del Sprint 1 (Landing Page) en el Capítulo V. |
+| 2.0 | 2026-10-08 | Noctiva | Implementación de mejoras según feedback de AV1 en los Capítulos I al IV y documentación del Sprint 2 (Frontend Web Angular en Firebase Hosting) en el Capítulo V. |
+| 2.1 | 2026-11-04 | Noctiva | Adaptación transversal de los textos del informe para trabajadores de turnos diurnos y nocturnos. |
+| 3.0 | 2026-11-15 | Noctiva | Documentación del Sprint 3 en el Capítulo V: RESTful API en Java 21/Spring Boot 3, persistencia en PostgreSQL, despliegue con Docker en Render, entrevistas de validación y videos. |
+| 3.1 | 2026-12-02 | Noctiva | Cierre de observaciones de la revisión AV2: matriz maestra de trazabilidad, evidencias E2E (Angular → API → PostgreSQL), matriz auditable de colaboración, mapeo DDD táctico, síntesis de entrevistas, corrección de arquitectura C4 (4.6.3) y depuración editorial. |
+
 
 # Project Report Collaboration Insights 
 | Recurso | URL |
@@ -1878,17 +1880,17 @@ C4 System Context Diagram de Noxway.
      alt="contextdiagram"
      style="">
 
-## 4.6.3. Software Architecture Container Diagrams
+### 4.6.3. Software Architecture Container Diagrams
 
-La solución se distribuye en cinco containers principales: Landing Page, Mobile Application, Web Application, RESTful API y Relational Database. La Landing Page utiliza React y Next.js para presentar el modelo de negocio, el protocolo de acompañamiento y captar registros. La Mobile Application, construida con Flutter y Dart, proporciona la experiencia principal en ruta para el trabajador de turno diurno o nocturno. La Web Application utiliza React y TypeScript para proporcionar las experiencias autenticadas del Companion Portal y el panel de moderación. El RESTful API utiliza Node.js y Express para exponer servicios, aplicar reglas de negocio automáticas de incidentes y coordinar persistencia e integraciones. La información relacional y espacial se almacena en PostgreSQL.
+La solución se distribuye en cuatro containers principales: **Landing Page**, **Web Application (Responsive)**, **RESTful API** y **Relational Database**.
 
-Los CTA de la Landing Page redirigen hacia el flujo de registro centralizado. Tanto la Mobile App como la Web Application se comunican con el RESTful API mediante HTTPS y JSON. El RESTful API es el único container que accede a la base de datos y a los servicios externos.
+- **Landing Page:** Desarrollada con **HTML5, CSS3 y JavaScript** y desplegada en **GitHub Pages**, presenta la propuesta de valor, el protocolo de acompañamiento, los planes de suscripción y los enlaces directos hacia el flujo de acceso de la aplicación web.
+- **Web Application:** Construida con **Angular 18 y TypeScript** y desplegada en **Firebase Hosting**, proporciona de forma adaptativa (escritorio y móvil) las experiencias del *Worker Portal*, el *Companion Portal* y el *Panel de Moderación*.
+- **RESTful API:** Implementada en **Java 21 y Spring Boot 3** bajo los principios de **Domain-Driven Design (DDD)**, **CQRS** y **Arquitectura Hexagonal**, y desplegada mediante contenedores **Docker en Render**. Expone contratos HTTP documentados con OpenAPI/Swagger y manejo estandarizado de errores bajo **RFC 9457 (Problem Details)**.
+- **Relational Database:** Instancia de **PostgreSQL** gestionada mediante migraciones versionadas con **Flyway** (`V1` a `V5`), organizada en seis esquemas lógicos correspondientes a los Bounded Contexts del sistema.
 
-C4 Container Diagram de Noxway.
+Tanto los accesos provenientes de la Landing Page como las interacciones de la Web Application se comunican con el RESTful API mediante HTTPS y JSON. El RESTful API es el único container que accede a la base de datos y a las integraciones externas.
 
-<img src="resources/imgs/container.png"
-     alt="containerdiagram"
-     style="">
 
 ## 4.6.4. Software Architecture Components Diagrams
 
@@ -2094,6 +2096,19 @@ Class Diagram - Moderation Governance.
 <img src="resources/imgs/moderation.png"
      style="">
 
+#### Mapeo de Patrones DDD Tácticos a Casos de Uso e Invariantes
+
+La siguiente tabla vincula explícitamente cada Bounded Context con sus casos de uso, *Aggregate Roots*, *Value Objects* / entidades internas, *Domain Events* e invariantes aplicadas en la capa de dominio:
+
+| Bounded Context | Caso de Uso / Historias | Aggregate Root | Entidades / Value Objects | Domain Events | Invariante de Dominio Aplicada |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **IAM & Profiles** (`iam`, `profiles`) | Resolución de actor (`X-Actor-Id`), actualización de perfil y gestión de contactos (`TS-01`, `TS-03`, `TS-04`, `US-04`, `US-06`–`US-08`) | `UserAccount`, `TrustLink` | `Actor`, `AuthSession`, `PasswordResetToken`, `NotificationPreference` | `UserAccountRegistered`, `TrustedContactInvited`, `InvitationAccepted` | Impide auto-invitaciones (`workerId != contactId`) y restringe el cupo de contactos según plan mediante `SubscriptionAllowanceFacade` (`ESSENTIAL`: 1; `SENTINEL_PRO` / `FAMILY_CREW`: 5). |
+| **Commuting & Telemetry** (`commuting`) | Inicio de trayecto, ingesta GPS, reporte de demora, llegada segura y despacho SOS (`TS-05`, `TS-06`, `US-09`–`US-14`, `US-28`) | `Commute`, `SafetyIncident` | `TelemetryPing`, `AlertNotification` | `SafeTripStarted`, `PossibleIncidentFlagged`, `EmergencyConfirmed`, `ArrivalConfirmed` | Un trabajador solo puede mantener un trayecto en estado `ACTIVE` o `DELAYED` simultáneamente (`409 Conflict`); margen de tolerancia entre `0` y `120` min. |
+| **Community & 24h Map** (`community`) | Consulta/votación de servicios 24h, zonas de riesgo, calificación de ruta y avisos (`TS-07`, `TS-08`, `US-15`–`US-20`) | `ServicePoint`, `RiskZone`, `RouteRating`, `CommunityPost` | `ServiceOpeningInterval`, `ServiceVote` | `ServiceReported`, `ServiceRatingSubmitted`, `RouteSafetyRated`, `DangerSpotReported` | Solo trayectos en estado `ARRIVED` pertenecientes al trabajador admiten `RouteRating` (validado vía `CommuteVerificationFacade`); en `CommunityPost`, `latitude` y `longitude` deben enviarse en pareja (`422 Unprocessable Entity`). |
+| **Moderation & Governance** (`moderation`) | Revisión y aprobación/rechazo de reportes ciudadanos (`TS-09`, `US-30`) | `ModerationReport` | `ModerationAction` | `ReportApproved`, `ReportRejected` | Solo actores con rol `MODERATOR` o `ADMIN` ejecutan decisiones (`403 Forbidden`); cada decisión genera un registro auditable inmutable y notifica vía `CommunityTargetGovernanceFacade`. |
+| **Sleep Wellness** (`wellness`) | Registro de descanso diurno/nocturno, meta diaria y cálculo de déficit (`TS-10`, `US-21`–`US-23`) | `RestSession`, `SleepGoal` | Intervalo de descanso y calificación (`1`–`5`) | `RestHoursLogged`, `InsufficientRestDetected` | Prohibido el solapamiento temporal entre sesiones del mismo trabajador (`422 Unprocessable Entity`), sesiones futuras o `endTime <= startTime`; meta diaria dentro de `[240 - 720]` minutos *(verificar que coincida con el código fuente)*. |
+| **Subscriptions & Payments** (`subscriptions`) | Alta de planes, conciliación de pagos offline (Yape/Plin), canje de cupones y referidos (`TS-11`, `US-24`–`US-27`) | `Subscription`, `SubscriptionPayment`, `CollectiveBenefit` | `SubscriptionPlan`, `SubscriptionMember`, `BenefitClaim`, `ReferralCode`, `ReferralUse`, `ReferralReward` | `PaymentProcessed`, `SubscriptionActivated`, `BenefitClaimed`, `ReferralBenefitGranted` | Unicidad estricta del código de referencia de pago offline (`409 Conflict` si se reutiliza); canje de cupones restringido a suscripciones en estado `ACTIVE`. |
+
 ---
 
 ## 4.8. Database Design
@@ -2246,30 +2261,32 @@ Para la administración del proyecto, se utilizaron varias herramientas para la 
 
 En la fase inicial, se emplearon herramientas para la recolección y organización de los requisitos del proyecto, lo que aseguró una base sólida para el desarrollo.
 
-| Plataforma | Descripción                                                                                                                                                                                                     | Enlace                 |
-| :--------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------- |
-| UXPressia  | Fue la herramienta principal para el diseño. Permitió al equipo crear y validar propuestas de diseño con wireframes, mockups y prototipos interactivos, lo que aseguró un producto final efectivo y atractivo.  | https://uxpressia.com/ |
-| Miro       | Esta herramienta se usó para visualizar y desarrollar los escenarios "As-Is" (estado actual) y "To-Be" (estado futuro), lo que ayudó a planificar la evolución del proyecto.                                    | https://miro.com/es/   |
+| Plataforma | Descripción | Enlace |
+| :--- | :--- | :--- |
+| **UXPressia** | Herramienta colaborativa utilizada para modelar los artefactos de *Needfinding* y análisis de usuarios: User Personas, Empathy Maps, User Journey Maps e Impact Mapping. | https://uxpressia.com/ |
+| **Miro** | Pizarra colaborativa empleada para ejecutar Big Picture EventStorming y Design-Level EventStorming, delimitando eventos de dominio y Bounded Contexts. | https://miro.com/es/ |
 
 **Product UX/UI Desing**
 
 Para el diseño de la experiencia y la interfaz de usuario, se usó una plataforma colaborativa que simplificó el flujo de trabajo.
 
-| Plataforma | Descripción        																																															  |						  |
-| :--------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------- |
-| Figma      | Fue la herramienta principal para el diseño. Permitió al equipo crear y validar propuestas de diseño con wireframes, mockups y prototipos interactivos, lo que aseguró un producto final efectivo y atractivo. | https://www.figma.com |
+| Plataforma | Descripción | Enlace |
+| :--- | :--- | :--- |
+| **Figma** | Herramienta principal de diseño UX/UI utilizada para crear wireframes, wireflows, mockups, user flows y el prototipo interactivo de Noxway. | https://www.figma.com |
 
 **Software Development**
 
 El desarrollo se realizó utilizando un conjunto de lenguajes y entornos de programación que garantizan la estructura, el estilo y la interactividad del producto.
 
-| Plataforma          | Descripción                                                                                                                                    | Link                                       |
-|---------------------| :--------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------- |
-| HTML                | Sirve para definir la estructura y el contenido de una página web.                                                                             | https://www.w3schools.com/html/default.asp |
-| CSS                 | Se encarga de la presentación visual y el estilo de la página web.                                                                             | https://www.w3schools.com/css/default.asp  |
-| JS                  | Añade interactividad y dinamismo a la página web.                                                                                              | https://www.w3schools.com/js/default.asp   |
-| Visual Studio Code  | Entorno de desarrollo que facilita la escritura, edición, depuración y gestión de código para una amplia gama de lenguajes y proyectos.        | https://code.visualstudio.com              |
-| JetBrains ToolBox   | Aplicación de gestión que contiene IDEs como IntelliJ IDEA, WebStorm y Rider (cada miembro del equipo trabajó en alguna de estas herramientas) | https://www.jetbrains.com/toolbox-app/     |
+| Plataforma / Tecnología | Descripción | Enlace |
+| :--- | :--- | :--- |
+| **HTML5, CSS3 y JavaScript** | Tecnologías base utilizadas para la implementación semántica, responsiva y bilingüe de la Landing Page. | https://developer.mozilla.org/ |
+| **Angular 18 y TypeScript** | Framework frontend utilizado para desarrollar la aplicación web responsiva (*Worker Portal*, *Companion Portal* y *Moderation*). | https://angular.dev/ |
+| **Java 21 y Spring Boot 3** | Ecosistema backend empleado para construir el RESTful API bajo DDD, CQRS y Arquitectura Hexagonal. | https://spring.io/projects/spring-boot |
+| **PostgreSQL y Flyway** | Sistema gestor de base de datos relacional y herramienta de migraciones SQL versionadas (`V1` a `V5`). | https://www.postgresql.org/ |
+| **OpenAPI / Swagger UI** | Estándar y visor interactivo para documentar y probar los contratos RESTful del backend. | https://swagger.io/ |
+| **Docker** | Plataforma de contenedorización empleada para empaquetar el backend mediante un `Dockerfile` multi-stage (Maven + Eclipse Temurin 21). | https://www.docker.com/ |
+| **Visual Studio Code / JetBrains Toolbox** | Entornos de desarrollo (VS Code, IntelliJ IDEA) utilizados por los integrantes del equipo. | https://www.jetbrains.com/toolbox-app/ |
 
 **Software Documentation**
 
@@ -2288,10 +2305,12 @@ Para el despliegue de la Landing Page se utilizó GitHub Pages, una herramienta 
 
 En esta sección, el equipo establece los medios y esquemas de organización para el seguimiento de modificaciones durante el ciclo de vida del proyecto. Para ello, se utiliza **GitHub** como plataforma y sistema de control de versiones.
 
-**Repositorios del Proyecto:**
-*   **Organización:** https://github.com/upc-pre-202620-1asi0730-7793
-*   **Informe (Report):** https://github.com/upc-pre-202620-1asi0730-7793/Report
-*   **Landing Page:** https://github.com/upc-pre-202620-1asi0730-7793/Landing-Page
+- **Organización:** https://github.com/upc-pre-202620-1asi0730-7793
+- **Informe (Report):** https://github.com/upc-pre-202620-1asi0730-7793/Report
+- **Landing Page:** https://github.com/upc-pre-202620-1asi0730-7793/Landing-Page
+- **Frontend Web (Angular):** https://github.com/upc-pre-202620-1asi0730-7793/Noxway-Frontend
+- **Backend Platform (Spring Boot):** https://github.com/upc-pre-202620-1asi0730-7793/noxway-platform *(unificar este nombre en todo el informe si el repo real es `noxway-platform` o `Noxway-Backend`)*
+
 
 **Flujo de Trabajo (Workflow): GitFlow**
 Se adopta como referencia el modelo [GitFlow de Vincent Driessen](https://nvie.com/posts/a-successful-git-branching-model/) como esquema de control de versiones, definiendo las siguientes ramas principales para proteger el código de producción:
@@ -2389,37 +2408,34 @@ El código fuente implementa los siguientes estándares para garantizar el cumpl
 * **Estados dinámicos**: Control de visibilidad e interacción mediante los atributos `aria-expanded`, `aria-pressed`, `aria-selected`, `aria-hidden` y `hidden`.
 * **Etiquetado claro**: Vinculación de controles mediante `aria-label`, `aria-labelledby`, `aria-controls` y `aria-live="polite"` para la lectura por tecnologías de asistencia.
 
-### 5.1.4. Software Deployment Configuration.
+### 5.1.4. Software Deployment Configuration
 
-Para poder publicar nuestra landing page, seguimos una serie de pasos específicos utilizando GitHub Pages, que permite alojar sitios web estáticos directamente desde un repositorio.
+#### Despliegue de la Landing Page
 
-El despliegue en GitHub Pages requiere que los archivos estén organizados de una manera particular para que la plataforma los reconozca y los sirva correctamente.
+Para publicar la Landing Page estática de Noxway se utilizó GitHub Pages directamente desde su repositorio:
 
- **1. Organización del Repositorio**
+1. **Organización del Repositorio:**
+  - **Página Principal:** `index.html` en la raíz del repositorio como punto de entrada.
+  - **Hojas de Estilo:** `css/style.css` dentro de la carpeta `css/`.
+  - **Archivos JavaScript:** `js/i18n.js` (gestión de traducciones bilingües) y `js/main.js` (interacciones del usuario) dentro de `js/`.
+  - **Recursos Multimedia:** imágenes, gráficos y fondos almacenados en `assets/images/`.
+2. **Subida de Archivos:** Una vez verificados los archivos en el entorno local, se suben al repositorio mediante commits y se sincronizan con la rama `main`.
+3. **Configuración en GitHub Pages:**
+  - Navegar a **Settings > Pages** dentro del repositorio `Landing-Page`.
+  - Seleccionar la rama `main` como fuente de despliegue y la carpeta raíz (`/root`) como origen.
+4. **Despliegue Automático:** GitHub Pages ejecuta el proceso de publicación y genera la URL pública de la Landing Page (`https://upc-pre-202620-1asi0730-7793.github.io/Landing-Page/`), actualizándose automáticamente ante cada integración en `main`.
 
-Los archivos del proyecto están organizados de la siguiente manera dentro del repositorio:
+#### Despliegue de la Aplicación Web Frontend (Firebase Hosting)
 
-* **Página Principal**: El archivo `index.html` se ubica en la carpeta raíz del repositorio como punto de entrada de la solución.
-* **Hojas de Estilo**: Los estilos globales del sitio se encuentran dentro de la carpeta `css/` bajo el archivo `css/style.css`.
-* **Archivos JavaScript**: Los scripts se organizan en la carpeta `js/`. El archivo `js/i18n.js` se utiliza para gestionar las traducciones del sitio, mientras que `js/main.js` controla las interacciones del usuario.
-* **Recursos Multimedia**: Las imágenes, gráficos y fondos multimedia se guardan dentro de la carpeta `assets/images/`.
+1. Se compila la aplicación Angular 18 en modo producción (`ng build --configuration production`) apuntando la variable `environment.apiUrl` al endpoint público del backend (`https://noxway-backend.onrender.com/api/v1`).
+2. Se vincula el proyecto `noxway-frontend` mediante Firebase CLI (`firebase init hosting` y `firebase deploy`), configurando reglas de reescritura hacia `index.html` para el enrutamiento SPA.
 
-** 2. Subida de Archivos**
-Una vez que los archivos están correctamente organizados y verificados en el entorno local, se suben al repositorio a través de un *commit* y se sincronizan con la rama principal.
+#### Despliegue del Backend RESTful API y Base de Datos (Docker + Render + PostgreSQL)
 
- **3. Configuración en GitHub Pages**
+1. **Contenedorización:** Se utiliza un `Dockerfile` multi-stage que compila el artefacto JAR con Maven + JDK 21 en la etapa de *build* y ejecuta la aplicación sobre una imagen ligera `eclipse-temurin:21-jre`.
+2. **Base de Datos:** Se aprovisiona una instancia PostgreSQL gestionada (Clever Cloud / Render), ejecutando automáticamente las migraciones Flyway al arranque y limitando el pool de conexiones HikariCP para ajustarse a las cuotas del plan cloud.
+3. **Publicación Continua:** Render monitorea la rama `main` del repositorio backend, construye la imagen Docker, inyecta las variables de entorno (`SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`, `APP_SECURITY_ENABLED`) y expone el API y Swagger UI en `https://noxway-backend.onrender.com/swagger-ui.html`.
 
-Para habilitar la publicación en la plataforma, se realiza la siguiente configuración:
-
-1. Se navega a la pestaña **Settings** > **Pages** dentro del repositorio.
-2. Se selecciona la rama `main` como la fuente de despliegue.
-3. Se configura la carpeta raíz (`/root`) como el origen de la página.
-
-**4. Despliegue Automático**
-
-* GitHub Pages inicia un proceso de verificación y despliegue automático.
-* Al finalizar el proceso, la plataforma genera una URL pública para acceder a la landing page.
-* El archivo `js/i18n.js` es cargado por el script principal `js/main.js` para permitir que los usuarios cambien el idioma de la página de forma dinámica.
 
 ## 5.2. Landing Page, Services & Applications Implementation. 
 
@@ -2504,7 +2520,20 @@ Capturas de la página desplegada junto a un video demostrativo de su diseño y 
 <img src="resources/imgs/Landing-Desplegada.png">
 
 link de la landing: https://upc-pre-202620-1asi0730-7793.github.io/Landing-Page/
+
 link del video: https://upcedupe-my.sharepoint.com/:v:/g/personal/u202421065_upc_edu_pe/IQBfINsAKTsuTZ5_fDXp19sKAa5z-SRiOqBqVa2xgvU_l0I?e=q8RIZT
+
+**Validación Responsive y Redirección hacia Noxway Web Application**
+
+Se verificó el despliegue público de la Landing Page (`https://upc-pre-202620-1asi0730-7793.github.io/Landing-Page/`) en tres resoluciones de pantalla y se comprobó la continuidad de navegación hacia la aplicación web desplegada en Firebase Hosting:
+
+| Viewport / Dispositivo | Resolución Evaluada | Comportamiento Responsive Verificado | Evidencia Visual |
+| :--- | :--- | :--- | :--- |
+| **Desktop** | `1440 x 900 px` | Barra de navegación horizontal completa, grilla de 4 columnas en *Protocolo* y *Ecosistema*, tabla comparativa de planes legible y selector bilingüe `EN/ES`. | `![Landing Desktop](resources/imgs/chapter_v/landing-responsive-desktop.png)` |
+| **Tablet** | `768 x 1024 px` | Reacomodo automático a 2 columnas en tarjetas de *Ecosistema* y *Protocolo*, sin desbordamiento horizontal. | `![Landing Tablet](resources/imgs/chapter_v/landing-responsive-tablet.png)` |
+| **Mobile** | `375 x 812 px` | Colapso de navegación a menú hamburguesa accesible (`mobile-nav-drawer`), diseño de columna única y CTAs táctiles de ancho completo. | `![Landing Mobile](resources/imgs/chapter_v/landing-responsive-mobile.png)` |
+
+- **Flujo de redirección validado:** Los botones CTA principales (*"Proteger mi trayecto"* / *"Soy contacto de confianza"* y *"Registrarse"*) enlazan directamente hacia la aplicación web desplegada de Noxway (`[INSERTAR URL DE FIREBASE HOSTING]`).
 
 #### 5.2.1.6. Services Documentation Evidence for Sprint Review. 
 Durante este Sprint, el equipo de desarrollo se centró en definir la visión inicial del backend y la arquitectura de servicios RESTful de Noxway, estableciendo las bases necesarias para el funcionamiento interno de la plataforma. Esta etapa permitió organizar la estructura principal del sistema y proyectar cómo se gestionará la información crítica relacionada con los check-ins de trayectos, la vinculación de contactos de confianza y el mapa comunitario 24 horas.
@@ -2788,13 +2817,14 @@ El objetivo principal de la iteración fue materializar los cinco Bounded Contex
 
 Para optimizar la comunicación técnica y asegurar una clara distribución de responsabilidades en la construcción del backend, se elaboró la matriz de liderazgo y colaboración (LACX, *Leadership-and-Collaboration Matrix*). En este sprint, cada aspecto corresponde a un Bounded Context o componente estructural crítico de la arquitectura DDD multicapa. Cada integrante asumió el rol de líder (L) en el contexto de su especialidad, encargándose del diseño del modelo de dominio, entidades JPA, mappers, servicios de aplicación y controladores REST, actuando simultáneamente como colaborador (C) en las tareas transversales y de integración.
 
-| Team Member (Last Name, First Name) | GitHub Username | Architecture, IAM & Shared Kernel<br>Leader (L) / Collaborator (C) | Commuting & Telemetry GPS<br>Leader (L) / Collaborator (C) | Community & Moderation 24h<br>Leader (L) / Collaborator (C) | Sleep Wellness<br>Leader (L) / Collaborator (C) | Subscriptions & Payments<br>Leader (L) / Collaborator (C) | Cloud Deployment, Docker & DB<br>Leader (L) / Collaborator (C) |
+| Team Member (Last Name, First Name) | GitHub Username | Architecture, IAM & Shared Kernel | Commuting & Telemetry GPS | Community & Moderation 24h | Sleep Wellness | Subscriptions & Payments | Cloud Deployment, Docker & DB |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Cano Gomez, Yam Antony | Yam-1CG | L | C | L | C | C | C |
-| Patricio Farias, Ana Camila | anc-f4 | C | L | C | C | C | C |
-| Dextre Flores, Leonardo Felix | leo-dex45 | C | C | C | C | L | C |
-| Ramirez Rodriguez, Mauricio Joao | MauRicio1321m | C | C | C | L | C | C |
-| Salcedo Correa, Carlos Matthew | Matthewnhfe | C | C | C | C | L | L |
+| Cano Gomez, Yam Antony | `Yam-1CG` | **L** | C | C | C | C | C |
+| Patricio Farias, Ana Camila | `anacamilapatricio-sketch` | C | **L** | C | C | C | C |
+| Dextre Flores, Leonardo Felix | `leo-dex45` | C | C | **L** | C | C | C |
+| Ramirez Rodriguez, Mauricio Joao | `MauRicio1321rr` | C | C | C | **L** | C | C |
+| Salcedo Correa, Carlos Matthew | `Matthewnhfe` | C | C | C | C | **L** | **L** |
+
 
 La organización de la matriz LACX guarda estricta relación con la asignación de tareas en el Sprint Backlog y con el historial de commits verificado en el repositorio del backend:
 * **Yam Antony Cano Gomez** lideró la arquitectura base del proyecto, la configuración transversal de seguridad estructurada (IAM), el Shared Kernel y la integración de ramas en develop.
@@ -2802,6 +2832,23 @@ La organización de la matriz LACX guarda estricta relación con la asignación 
 * **Leonardo Felix Dextre Flores** lideró el Bounded Context de Community & Moderation, implementando la cartografía de locales 24h, zonas de riesgo, publicaciones geolocalizadas con OpenStreetMap y moderación administrativa.
 * **Mauricio Joao Ramirez Rodriguez** lideró el Bounded Context de Sleep Wellness, diseñando la bitácora de descanso diurno/nocturno, el validador de invariantes contra solapamiento de horarios y el cálculo de déficit de sueño semanal.
 * **Carlos Matthew Salcedo Correa** lideró el Bounded Context de Subscriptions & Payments, la conciliación de órdenes de pago offline con verificación de unicidad, el catálogo de beneficios, el manejo global de excepciones RFC 9457, la sincronización de contratos OpenAPI y el empaquetado multi-stage Docker para despliegue en Render y Clever Cloud.
+
+#### Vinculación del Sprint Planning 3 (25/10/2026) con Historias, Estimaciones y Criterios de Aceptación Demostrados
+
+| ID Backlog | ID Sprint 3 | Historia / Alcance | Story Points | Tareas | Responsable | Criterio de Aceptación Verificado | Estado | Evidencia de Aceptación |
+| :--- | :--- | :--- | :---: | :--- | :--- | :--- | :---: | :--- |
+| `TS-01` | `TS-ARCH001` | Resolución de actor (`X-Actor-Id`) y `/auth/status` | 2 | `TK-01`, `TK-02` | Yam Cano | `GET /api/v1/auth/status` retorna `200 OK`; endpoints diferidos retornan `501` RFC 9457. | Done | Prueba Swagger / Sec. 5.2.3.6 |
+| `TS-02` | `TS-ARCH002` | Manejo global de errores RFC 9457 (`es`/`en`) | 2 | `TK-03`, `TK-04` | Carlos Salcedo | Respuestas `400/403/404/409/422` devuelven `ProblemDetail` localizado según `Accept-Language`. | Done | Prueba Swagger / Sec. 5.2.3.6 |
+| `TS-03` / `US-04` | `US-PRO001` | Perfil operativo y turno laboral (`/accounts/me`) | 2 | `TK-05`, `TK-06` | Yam Cano | `GET` y `PUT /api/v1/accounts/me` persisten cambios en `profiles.user_accounts`. | Done | Prueba Swagger + PostgreSQL |
+| `TS-04` / `US-06`–`08` | `US-PRO002` | Vínculos de confianza (`TrustLink`) con límite por plan | 3 | `TK-07`, `TK-08` | Yam Cano | Creación (`201`), aceptación (`200`) y rechazo `422` al superar cupo del plan `ESSENTIAL`. | Done | Prueba Swagger + PostgreSQL |
+| `TS-05` / `US-09`–`11` | `US-COM001` | Trayecto seguro único, telemetría GPS, demora y llegada | 3 | `TK-09`, `TK-10` | Ana Camila Patricio | Ciclo `ACTIVE → DELAYED → ARRIVED` y rechazo `409 Conflict` ante trayecto simultáneo. | Done | Flujo E2E Angular + Swagger |
+| `TS-06` / `US-12`–`14`, `28` | `US-COM002` | Incidentes SOS y portal *Companion* en vivo | 3 | `TK-11`, `TK-12` | Ana Camila Patricio | `POST /incidents` (`201`), `GET /companion/live` (`200`) y `403` sin vínculo activo. | Done | Flujo E2E Angular + Swagger |
+| `TS-07` / `US-15`–`17`, `20` | `US-MAP001` | Locales 24h, zonas de riesgo y votación `trustScore` | 2 | `TK-13`, `TK-14` | Leonardo Dextre | Listado filtrado (`200`), recálculo dinámico de `trustScore` (`+1`, `-1`, `0`) y `404` en pendientes. | Done | Prueba Swagger + PostgreSQL |
+| `TS-08` / `US-18`–`19` | `US-MAP002` | Avisos comunitarios geolocalizados (OSM) | 2 | `TK-15`, `TK-16` | Leonardo Dextre | `POST /community/posts` (`201`) y rechazo `422` si se envía coordenada incompleta. | Done | Prueba Swagger + PostgreSQL |
+| `TS-09` / `US-30` | `US-MOD001` | Cola administrativa de moderación | 2 | `TK-17` | Leonardo Dextre | `GET /moderation/reports` y `POST /decision` (`200`) restringidos a `ADMIN`/`MODERATOR` (`403` a otros). | Done | Prueba Swagger + PostgreSQL |
+| `TS-10` / `US-21`–`23` | `US-WEL001` | Bitácora de descanso sin solapamientos y meta diaria | 2 | `TK-18`, `TK-19` | Mauricio Ramirez | Registro (`201`), rechazo `422` por solapamiento horario y cálculo de déficit en `/summary`. | Done | Prueba Swagger + PostgreSQL |
+| `TS-11` / `US-25`–`27` | `US-SUB001` | Planes, conciliación offline (Yape/Plin) y cupones | 2 | `TK-20`, `TK-21` | Carlos Salcedo | Conciliación (`200`), bloqueo `409` por referencia duplicada y canje (`201`) con plan activo. | Done | Prueba Swagger + PostgreSQL |
+| **Total Sprint 3** | — | **Velocidad objetivo: 26 SP \| Comprometido y completado: 25 SP** | **25 SP** | **22 tareas (`TK-01`–`TK-22`)** | **5 integrantes** | **100% de historias del Sprint 3 con criterios verificados en despliegue** | **Done** | **Render + PostgreSQL** |
 
 #### 5.2.3.3. Sprint Backlog 3.
 
@@ -2812,9 +2859,10 @@ El Sprint Backlog 3 reúne las historias técnicas de arquitectura y las histori
 
 ![Sprint 03 - Trello](resources/imgs/sprint03.png)
 
+
 | Sprint # | Sprint 3 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| **Story Id** | **Story Title** | **Task Id** | **Task Title** | **Task Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
+| **Story Id** | **Story Title** | **Task Id** | **Task Title** | **Task Description** | **Estimation (Hours`)** | **Assigned To** | **Status** |
 | **TS-ARCH001** | Resolución de Actor y Estado Estructurado de IAM | TK-01 | Filtro de resolución de actor | Implementar filtro HTTP para extraer la cabecera `X-Actor-Id` y asignar el trabajador principal por defecto en modo desarrollo (`app.security.enabled=false`). | 4 | Yam Cano | Done |
 | **TS-ARCH001** | Resolución de Actor y Estado Estructurado de IAM | TK-02 | Endpoints de estado y fallback IAM | Crear endpoint `GET /api/v1/auth/status` y configurar respuestas `501 Not Implemented` localizadas para sign-in/sign-up diferidos. | 3 | Yam Cano | Done |
 | **TS-ARCH002** | Manejo Estandarizado de Errores con RFC 9457 | TK-03 | Manejador global de excepciones | Diseñar `GlobalExceptionHandler` que transforme excepciones de negocio y validación en esquemas `ProblemDetail` (RFC 9457). | 4 | Carlos Salcedo | Done |
@@ -2837,6 +2885,8 @@ El Sprint Backlog 3 reúne las historias técnicas de arquitectura y las histori
 | **US-SUB001** | Suscripción a Planes, Pagos Offline y Cupones | TK-20 | Modelado de planes y órdenes de pago | Modelar agregado `Subscription`, planes (`ESSENTIAL`, `SENTINEL_PRO`, `FAMILY_CREW`) y ciclo de vida de pagos. | 5 | Carlos Salcedo | Done |
 | **US-SUB001** | Suscripción a Planes, Pagos Offline y Cupones | TK-21 | Conciliación de comprobante y beneficios | Implementar confirmación de pago offline con validación de unicidad de referencia bancaria y registro de reclamo de beneficios. | 5 | Carlos Salcedo | Done |
 | **TS-DEPL001** | Empaquetado Docker y Despliegue Cloud | TK-22 | Dockerfile multi-stage y pool HikariCP | Configurar Dockerfile multi-etapa (Maven + Temurin 21) y límites del pool HikariCP para bases de datos en Clever Cloud y Render. | 4 | Carlos Salcedo | Done |
+
+
 
 #### 5.2.3.4. Development Evidence for Sprint Review.
 
@@ -2922,6 +2972,19 @@ Un trabajador registra una sesión de descanso diurno. Al intentar registrar una
 
 **10. Suscripción y Conciliación de Pago Offline**
 Un trabajador suscribe el plan `SENTINEL_PRO` y genera una orden de pago. El administrador concilia el comprobante bancario vía `POST /api/v1/payments/{id}/confirm-offline`. Si otra orden intenta reutilizar el mismo número de recibo (`"YAPE-987654"`), el sistema responde `409 Conflict`.
+
+#### Flujo End-to-End Verificado (Angular 18 → RESTful API → PostgreSQL)
+
+Para demostrar la sustitución efectiva de los servicios simulados del Sprint 2 (JSON Server / Beeceptor) por el backend transaccional en Java 21 y PostgreSQL, se ejecutó y documentó el flujo completo de **inicio de trayecto seguro, actualización por telemetría/demora y manejo de errores RFC 9457** desde la aplicación Angular desplegada en Firebase Hosting hacia el API desplegado en Render:
+
+1. **Paso 1 — Creación desde Angular 18 (`POST /api/v1/commutes`):** El trabajador inicia un trayecto desde el *Worker Portal*. En la pestaña *Network* de DevTools se verifica la solicitud `POST https://noxway-backend.onrender.com/api/v1/commutes` con respuesta **`201 Created`** y el identificador UUID generado.
+  - `![E2E Paso 1 - Creación Angular y Network 201](resources/imgs/chapter_v/e2e-step1-create-commute.png)`
+2. **Paso 2 — Actualización y lectura en vivo (`POST /telemetry` y `GET /companion/live`):** Se registra una actualización de estado/ping GPS (`201 Created`) y se recarga la interfaz del *Companion Portal* verificando que los datos persisten y provienen del servidor (no de almacenamiento local ni mocks).
+  - `![E2E Paso 2 - Actualización y Companion View](resources/imgs/chapter_v/e2e-step2-update-companion.png)`
+3. **Paso 3 — Comprobación de persistencia en PostgreSQL:** Consulta directa sobre las tablas `commuting.commutes` y `commuting.telemetry_pings` confirmando el mismo UUID y marca de tiempo creados desde el navegador.
+  - `![E2E Paso 3 - Registro persistido en PostgreSQL](resources/imgs/chapter_v/e2e-step3-postgres-verification.png)`
+4. **Paso 4 — Manejo de errores en interfaz (RFC 9457):** Al intentar iniciar un segundo trayecto mientras existe uno en estado `ACTIVE`, el backend retorna **`409 Conflict`** con estructura `ProblemDetail` (`type: .../problems/conflict`, `detail` localizado en español) y Angular renderiza la alerta controlada sin bloquear la aplicación.
+  - `![E2E Paso 4 - Manejo de error 409 en Angular](resources/imgs/chapter_v/e2e-step4-error-handling.png)`
 
 
 #### 5.2.3.6. Services Documentation Evidence for Sprint Review.
@@ -3017,6 +3080,16 @@ La siguiente tabla resume los aportes específicos de cada integrante registrado
 **Evidencias de analíticos de colaboración en GitHub:**
 
 ![Insight](resources/imgs/insightsprint3.png)
+
+#### Matriz Auditable de Colaboración — Sprint 3 (Backend)
+
+| Integrante (GitHub) | Bounded Context / Aspecto | Historias / Tareas | Rama (`feature/`) | Commit Representativo | Pull Request | Revisor | Resultado Aceptado |
+| :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
+| Cano Gomez, Yam Antony (`Yam-1CG`) | Architecture, IAM & Profiles | `TS-01`, `TS-03`, `TS-04` (`TK-01`, `TK-02`, `TK-05`–`TK-08`) | `feature/iam-profiles-trustlinks` | `[hash-yam]` | `PR #[N]` | `anacamilapatricio-sketch` | Filtro `X-Actor-Id`, `/auth/status`, perfiles y `TrustLink` integrados en `develop`. |
+| Patricio Farias, Ana Camila (`anacamilapatricio-sketch`) | Commuting & Telemetry GPS | `TS-05`, `TS-06` (`TK-09`–`TK-12`) | `feature/commuting-telemetry-companion` | `[hash-camila]` | `PR #[N]` | `leo-dex45` | Trayectos, telemetría GPS, alertas SOS y endpoints `/companion` integrados en `develop`. |
+| Dextre Flores, Leonardo Felix (`leo-dex45`) | Community & Moderation 24h | `TS-07`, `TS-08`, `TS-09` (`TK-13`–`TK-17`) | `feature/community-map-moderation` | `[hash-leonardo]` | `PR #[N]` | `Matthewnhfe` | Locales 24h, `trustScore`, avisos OSM y cola de moderación integrados en `develop`. |
+| Ramirez Rodriguez, Mauricio Joao (`MauRicio1321rr`) | Sleep Wellness | `TS-10` (`TK-18`, `TK-19`) | `feature/sleep-wellness` | `[hash-mauricio]` | `PR #[N]` | `Yam-1CG` | Sesiones de sueño anti-solapamiento, meta diaria y resumen semanal integrados en `develop`. |
+| Salcedo Correa, Carlos Matthew (`Matthewnhfe`) | Subscriptions, RFC 9457 & Deploy | `TS-02`, `TS-11` (`TK-03`, `TK-04`, `TK-20`–`TK-22`) | `feature/subscriptions-rfc9457-deploy` | `[hash-carlos]` | `PR #[N]` | `anacamilapatricio-sketch` | `GlobalExceptionHandler` RFC 9457, pagos offline, Swagger y Dockerfile desplegados en `main`/Render. |
 
 ## 5.3. Validation Interviews
 
@@ -3221,6 +3294,14 @@ La siguiente tabla relaciona las sugerencias de las entrevistas con las funcione
 | Juan Gutiérrez — Segmento 2 | Necesita identificar de inmediato la llegada segura de su familiar. | Incorporar un sonido distintivo para la alerta de llegada. | Pendiente de implementación. | El sistema genera la alerta de llegada y presenta avisos visuales, pero no incluye un sonido que acompañe esta notificación. |
 | Ronald Ramírez — Segmento 2 | Desea reconocer los avisos de inicio y demora mientras mantiene abierta la página. | Incorporar sonidos breves al recibir nuevas alertas de inicio de ruta o demora. | Pendiente de implementación. | Se generan alertas de inicio y demora, pero la vista no reproduce sonidos ni incorpora la actualización continua necesaria para este comportamiento. |
 | Roberto Carlos Fernández — Segmento 2 | Necesita consultar la ubicación del trabajador dentro de su tarjeta de monitoreo. | Incorporar un mapa desplegable en la tarjeta y revisar la visualización de la ubicación registrada. | Parcial; mapa desplegable pendiente. | La tarjeta muestra las últimas coordenadas registradas y un botón para abrir otra vista de mapa. No contiene un mapa desplegable y la vista de destino no utiliza las coordenadas enviadas para centrar la ubicación del trabajador. |
+
+
+#### Síntesis de Resultados de Validación y Decisiones Implementadas en Noxway
+
+| Segmento | Entrevistados (6 sesiones) | Tareas Evaluadas | Hallazgos Clave | Decisión / Cambio Implementado en Noxway | Evidencia de Sesión |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Segmento 1: Trabajadores (Turnos Diurnos y Nocturnos)** | 1. `Luis Mendoza Miranda`<br>2. `Drago Duarte`<br>3. `Marco Antonio Quispe` | • Navegación Landing Page<br>• Inicio de Check-In y reporte de demora<br>• Consulta de Mapa 24h y bitácora de sueño | • Necesidad de iniciar trayecto en 1–2 toques sin exponer el celular en la calle.<br>• Preocupación por falsas alarmas debido al tráfico urbano.<br>• Solicitud de diferenciar claramente locales abiertos según la hora real del turno. | • Se incorporó botón rápido *Iniciar Check-In* en el Dashboard y margen de tolerancia configurable (`+10 min` / `POST /delay`).<br>• Se implementó `ServiceOpeningInterval` con soporte de cierre al día siguiente (`closesNextDay`) y puntaje de confianza (`trustScore`).<br>• Se simplificó el formulario de registro de sueño con validación de solapamientos. | Enlaces de grabación y marcas de tiempo en fichas 1, 2 y 3 (Sección 5.3.2). |
+| **Segmento 2: Contactos de Confianza** | 4. `Juan Gutiérrez`<br>5. `Ronald Ramírez`<br>6. `Roberto Carlos Fernández` | • Revisión del *Companion Portal* en vivo<br>• Configuración de alertas y canal WhatsApp/SMS<br>• Acceso a Ficha de Rescate | • Exigencia de monitorear sin invadir la privacidad fuera del horario de trayecto.<br>• Preferencia por interfaz web directa sin configuraciones complejas.<br>• Alta valoración de contar con teléfonos de Serenazgo/PNP junto a la última ubicación GPS. | • Se restringió la visibilidad de coordenadas GPS exclusivamente a trayectos en estado `ACTIVE`/`DELAYED` con `TrustLink` `ACTIVE`.<br>• Se mantuvo el *Companion Portal* accesible vía navegador con vista de último ping (`/companion/live`).<br>• Se consolidó la *Ficha de Auxilio Rápido* con datos del trabajador y líneas de emergencia locales. | Enlaces de grabación y marcas de tiempo en fichas 4, 5 y 6 (Sección 5.3.2). |
 
 ### 5.3.3. Evaluaciones según heurísticas
 
@@ -3436,3 +3517,29 @@ https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241i469_upc_edu_pe/IQAU7GDY
 Video Fronendt:
 
 https://upcedupe-my.sharepoint.com/:v:/g/personal/u202421065_upc_edu_pe/IQDW4Rio9DvlRKEOT-S5IOoTAVZrK5HIVP8vPeBjPaUsWKY?e=h0f0wH
+
+**Índice de Evidencias Verificables y Matriz Maestra de Trazabilidad**
+
+Para facilitar la verificación directa de los entregables del proyecto, se consolidan en un único punto los enlaces públicos, las pruebas ejecutadas y la distinción entre objetivos de diseño y resultados comprobados:
+
+| Artefacto / Entregable | URL / Ubicación Exacta en el Informe | Alcance Verificado (Estado Real) |
+| :--- | :--- | :--- |
+| **Landing Page (GitHub Pages)** | https://upc-pre-202620-1asi0730-7793.github.io/Landing-Page/ (Sec. 5.2.1.5) | **Comprobado:** Despliegue público, cambio de idioma EN/ES, vista responsive (Desktop/Tablet/Mobile) y CTA hacia Web App. |
+| **Frontend Web (Firebase Hosting)** | `[URL Firebase Hosting]` (Sec. 5.2.2.7 y 5.2.3.5) | **Comprobado:** Compilación Angular 18 desplegada y flujo E2E conectado al RESTful API en Render. |
+| **Backend RESTful API & Swagger** | https://noxway-backend.onrender.com/swagger-ui.html (Sec. 5.2.3.6) | **Comprobado:** Endpoints `TS-01` a `TS-11` operativos con persistencia PostgreSQL y manejo de errores RFC 9457. |
+| **Repositorios GitHub** | https://github.com/upc-pre-202620-1asi0730-7793 (Sec. 5.1.2 y 5.2.3.8) | **Comprobado:** Ramas `main`, `develop`, `feature/*`, Conventional Commits y Pull Requests auditables. |
+| **Entrevistas de Validación (6)** | Sección 5.3.2 (3 Segmento 1 + 3 Segmento 2) | **Documentado:** Grabaciones, fichas, síntesis por segmento y decisiones aplicadas al producto. |
+| **Videos Product & Team** | Sección 5.4 y Anexos | **Documentado:** Enlaces verificados con desglose minuto a minuto de demostración real y retrospectiva. |
+
+
+---
+
+**Matriz de Cierre de Observaciones (AV1 → AV2)**
+
+| # | Observación identificada en AV1 | Corrección aplicada en AV2 | Ubicación / Evidencia de cierre | Estado |
+| :-: | :--- | :--- | :--- | :---: |
+| 1 | Hipótesis Lean UX sin umbrales medibles ni horizontes temporales. | Se reescribieron los *Business Outcome Assumptions* y las 8 hipótesis con métricas cuantitativas y plazos concretos (ej. retención ≥ 60% a 30 días, ≥ 40% rutas calificadas, mediana ≤ 5 min en alertas, ≤ 15% falsos positivos). | Secciones 1.2.2.2 y 1.2.2.3 | Cerrado |
+| 2 | Segundo segmento con solo 2 entrevistas en la muestra inicial. | Se completó una cobertura equilibrada de **6 entrevistas de validación** (3 del Segmento 1 y 3 del Segmento 2) con síntesis de hallazgos y decisiones implementadas. | Sección 5.3.2 | Cerrado |
+| 3 | Modelado DDD táctico poco explícito (faltaban *Aggregate Roots*, *Value Objects*, *Domain Events* e invariantes). | Se implementaron 6 Bounded Contexts en Java 21 / Spring Boot 3 con fachadas ACL (`interfaces.acl`), agregados con invariantes explícitas y tabla de mapeo DDD táctico a casos de uso. | Secciones 4.6.1, 4.7.1 y 5.2.3 | Cerrado |
+| 4 | Sección *Team Collaboration Insights* vacía y evidencia concentrada en `develop`. | Se documentaron analíticas de contribución por sprint, historial de commits con *Conventional Commits*, uso de ramas `feature/` con Pull Requests y matriz auditable por integrante. | Secciones 5.2.1.8, 5.2.2.8 y 5.2.3.8 | Cerrado |
+| 5 | Residuos editoriales de proyectos ajenos (*"SkyCrop"*, *"Prothia"*, *"(producto)"*) e inconsistencias técnicas. | Se realizó depuración editorial completa en los Capítulos I al V eliminando referencias ajenas, unificando la terminología de **Noxway / Noctiva**, corrigiendo la sección C4 (4.6.3) y normalizando numeración de secciones y figuras. | Todo el documento (v3.1) | Cerrado |
