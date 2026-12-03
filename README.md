@@ -1,43 +1,91 @@
-<div align="center" style="margin-top: -5px;">
+<div align="center" style="margin-top: -5px; font-size: 18pt;">
+<img src="resources/imgs/UPC_logo_transparente.png" alt="UPC_logo_transparente" style="width: 15%; height: auto;">
 
-<img src="resources/imgs/UPC_logo_transparente.png"
-     alt="UPC_logo_transparente"
-     style="width: 18%; height: 30%; margin-bottom: -40px;">
-     
-  
-**Universidad Peruana de Ciencias Aplicadas**  
-**Carrera:** Ingeniería de Software  
-**Curso:** Desarrollo de Aplicaciones Open Source (1ASI0730)  
-**NRC:** 7793  
+<br>
+Universidad Peruana de Ciencias Aplicadas
 
+Carrera de Ingeniería de Software
 
-### Informe del Trabajo Final
+**1ASI0730**
 
- **Docente:** Fernández Robles, Ivan  
- **Equipo:** Noctiva  
- **Proyecto:** Noxway  
+**Desarrollo de Aplicaciones Open Source**
 
+NRC
 
+**7793**
 
-### Integrantes
+**Informe del Trabajo Final**
 
-| Código | Apellidos y Nombres |
-| :---: | :--- |
-| **U20241I469** | Patricio Farias, Ana Camila |
-| **U202423775** | Cano Gomez, Yam Antony |
-| **U202421823** | Dextre Flores, Leonardo Felix |
-| **U202218235** | Ramirez Rodriguez, Mauricio Joao |
-| **U202421065** | Salcedo Correa, Carlos Matthew |
+Docente
 
+**Fernández Robles, Ivan**
+
+Equipo
+
+**Noctiva**
+
+Proyecto
+
+**Noxway**
 
 
-**Período:** 202620  
-**Fecha:** Octubre 2026  
+**Integrantes**
+
+<table style="border: none; border-collapse: collapse;">
+<tr>
+<td style="border: none;">
+  <strong>Código</strong>
+</td>
+<td style="border: none;">
+  <strong>Apellidos y Nombres</strong>
+</td>
+</tr>
+
+<tr>
+<td style="border: none;">U20241I469
+</td>
+<td style="border: none;">Patricio Farias, Ana Camila
+</td>
+</tr>
+
+<tr>
+<td style="border: none;">U202423775
+</td>
+<td style="border: none;">Cano Gomez, Yam Antony
+</td>
+</tr>
+
+<tr>
+<td style="border: none;">U202421823
+</td>
+<td style="border: none;">Dextre Flores, Leonardo Felix
+</td>
+</tr>
+
+<tr>
+<td style="border: none;">U202218235
+</td>
+<td style="border: none;">Ramirez Rodriguez, Mauricio Joao
+</td>
+</tr>
+
+<tr>
+<td style="border: none;">U202421065
+</td>
+<td style="border: none;">Salcedo Correa, Carlos Matthew
+</td>
+</tr>
+
+</table>
+
+**Período 202620**
+
+**Diciembre 2026**
+
 </div>
 
+<div style="page-break-after: always;"></div>
 
-
----
 
 # Registro de Versiones del Informe
 
