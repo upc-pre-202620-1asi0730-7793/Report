@@ -84,7 +84,6 @@ Se organizaron los aportes del equipo mediante ramas de funcionalidades y Pull R
 # Contenido 
 
 ## Tabla de contenidos 
-- [Registro de Versiones del Informe](#registro-de-versiones-del-informe)
 - [Project Report Collaboration Insights](#project-report-collaboration-insights)
 - [Contenido](#contenido)
   - [Tabla de contenidos](#tabla-de-contenidos)
@@ -155,10 +154,11 @@ Se organizaron los aportes del equipo mediante ramas de funcionalidades y Pull R
   - [4.6. Domain-Driven Software Architecture](#46-domain-driven-software-architecture)
     - [4.6.1. Design-Level EventStorming](#461-design-level-eventstorming)
   - [4.6.2. Software Architecture Context Diagram](#462-software-architecture-context-diagram)
-  - [4.6.3. Software Architecture Container Diagrams](#463-software-architecture-container-diagrams)
+    - [4.6.3. Software Architecture Container Diagrams](#463-software-architecture-container-diagrams)
   - [4.6.4. Software Architecture Components Diagrams](#464-software-architecture-components-diagrams)
   - [4.7. Software Object-Oriented Design](#47-software-object-oriented-design)
   - [4.7.1. Class Diagrams](#471-class-diagrams)
+      - [Mapeo de Patrones DDD Tácticos a Casos de Uso e Invariantes](#mapeo-de-patrones-ddd-tácticos-a-casos-de-uso-e-invariantes)
   - [4.8. Database Design](#48-database-design)
     - [4.8.1. Database Diagrams](#481-database-diagrams)
 - [Capítulo V: Product Implementation, Validation \& Deployment](#capítulo-v-product-implementation-validation--deployment)
@@ -166,7 +166,10 @@ Se organizaron los aportes del equipo mediante ramas de funcionalidades y Pull R
     - [5.1.1. Software Development Environment Configuration.](#511-software-development-environment-configuration)
     - [5.1.2. Source Code Management.](#512-source-code-management)
     - [5.1.3. Source Code Style Guide \& Conventions.](#513-source-code-style-guide--conventions)
-    - [5.1.4. Software Deployment Configuration.](#514-software-deployment-configuration)
+    - [5.1.4. Software Deployment Configuration](#514-software-deployment-configuration)
+      - [Despliegue de la Landing Page](#despliegue-de-la-landing-page)
+      - [Despliegue de la Aplicación Web Frontend (Firebase Hosting)](#despliegue-de-la-aplicación-web-frontend-firebase-hosting)
+      - [Despliegue del Backend RESTful API y Base de Datos (Docker + Render + PostgreSQL)](#despliegue-del-backend-restful-api-y-base-de-datos-docker--render--postgresql)
   - [5.2. Landing Page, Services \& Applications Implementation.](#52-landing-page-services--applications-implementation)
     - [5.2.1. Sprint 1](#521-sprint-1)
       - [5.2.1.1. Sprint Planning 1.](#5211-sprint-planning-1)
@@ -188,18 +191,33 @@ Se organizaron los aportes del equipo mediante ramas de funcionalidades y Pull R
     - [5.2.3. Sprint 3](#523-sprint-3)
       - [5.2.3.1. Sprint Planning 3.](#5231-sprint-planning-3)
       - [5.2.3.2. Aspect Leaders and Collaborators.](#5232-aspect-leaders-and-collaborators)
+      - [Vinculación del Sprint Planning 3 (25/10/2026) con Historias, Estimaciones y Criterios de Aceptación Demostrados](#vinculación-del-sprint-planning-3-25102026-con-historias-estimaciones-y-criterios-de-aceptación-demostrados)
       - [5.2.3.3. Sprint Backlog 3.](#5233-sprint-backlog-3)
       - [5.2.3.4. Development Evidence for Sprint Review.](#5234-development-evidence-for-sprint-review)
       - [5.2.3.5. Execution Evidence for Sprint Review.](#5235-execution-evidence-for-sprint-review)
+      - [Flujo End-to-End Verificado (Angular 18 → RESTful API → PostgreSQL)](#flujo-end-to-end-verificado-angular-18--restful-api--postgresql)
       - [5.2.3.6. Services Documentation Evidence for Sprint Review.](#5236-services-documentation-evidence-for-sprint-review)
       - [5.2.3.7. Software Deployment Evidence for Sprint Review.](#5237-software-deployment-evidence-for-sprint-review)
       - [5.2.3.8. Team Collaboration Insights during Sprint.](#5238-team-collaboration-insights-during-sprint)
+      - [Matriz Auditable de Colaboración — Sprint 3 (Backend)](#matriz-auditable-de-colaboración--sprint-3-backend)
+    - [5.2.4. Sprint 4](#524-sprint-4)
+      - [5.2.4.1. Sprint Planning 4.](#5241-sprint-planning-4)
+      - [5.2.4.2. Aspect Leaders and Collaborators.](#5242-aspect-leaders-and-collaborators)
+      - [Vinculación del Sprint Planning 4 (25/11/2026) con Historias, Estimaciones y Criterios de Aceptación](#vinculación-del-sprint-planning-4-25112026-con-historias-estimaciones-y-criterios-de-aceptación)
+      - [5.2.4.3. Sprint Backlog 4.](#5243-sprint-backlog-4)
+      - [5.2.4.4. Development Evidence for Sprint Review.](#5244-development-evidence-for-sprint-review)
+      - [5.2.4.5. Execution Evidence for Sprint Review.](#5245-execution-evidence-for-sprint-review)
+      - [5.2.4.6. Services Documentation Evidence for Sprint Review.](#5246-services-documentation-evidence-for-sprint-review)
+      - [5.2.4.7. Software Deployment Evidence for Sprint Review.](#5247-software-deployment-evidence-for-sprint-review)
+      - [5.2.4.8. Team Collaboration Insights during Sprint.](#5248-team-collaboration-insights-during-sprint)
+      - [Matriz Auditable de Colaboración — Sprint 4 (IAM, Release `v1.1.0`, Videos y Cierre TB2)](#matriz-auditable-de-colaboración--sprint-4-iam-release-v110-videos-y-cierre-tb2)
   - [5.3. Validation Interviews](#53-validation-interviews)
     - [5.3.1. Diseño de entrevistas](#531-diseño-de-entrevistas)
       - [Estructura de la sesión de validación](#estructura-de-la-sesión-de-validación)
       - [Segmento Objetivo 1: Trabajadores de Turno Nocturno y Rotativo (*Night \& Rotating Shift Workers*)](#segmento-objetivo-1-trabajadores-de-turno-nocturno-y-rotativo-night--rotating-shift-workers)
       - [Segmento Objetivo 2: Contactos de Confianza y Familiares (*Trusted Contacts / Family Companions*)](#segmento-objetivo-2-contactos-de-confianza-y-familiares-trusted-contacts--family-companions)
     - [5.3.2. Registro de Entrevistas](#532-registro-de-entrevistas)
+  - [A continuación, se presenta el consolidado en video y el registro detallado de las 6 entrevistas de validación realizadas.](#a-continuación-se-presenta-el-consolidado-en-video-y-el-registro-detallado-de-las-6-entrevistas-de-validación-realizadas)
       - [Segmento Objetivo 1: Trabajadores de Turno Nocturno](#segmento-objetivo-1-trabajadores-de-turno-nocturno)
         - [Entrevista de Validación #1 – Segmento 1](#entrevista-de-validación-1--segmento-1)
         - [Entrevista de Validación #2 – Segmento 1](#entrevista-de-validación-2--segmento-1)
@@ -208,6 +226,9 @@ Se organizaron los aportes del equipo mediante ramas de funcionalidades y Pull R
         - [Entrevista de Validación #4 – Segmento 2](#entrevista-de-validación-4--segmento-2)
         - [Entrevista de Validación #5 – Segmento 2](#entrevista-de-validación-5--segmento-2)
         - [Entrevista de Validación #6 – Segmento 2](#entrevista-de-validación-6--segmento-2)
+      - [Síntesis de resultados por segmento](#síntesis-de-resultados-por-segmento)
+      - [Hallazgos y propuestas de mejora](#hallazgos-y-propuestas-de-mejora)
+      - [Síntesis de Resultados de Validación y Decisiones Implementadas en Noxway](#síntesis-de-resultados-de-validación-y-decisiones-implementadas-en-noxway)
     - [5.3.3. Evaluaciones según heurísticas](#533-evaluaciones-según-heurísticas)
       - [UX Heuristics \& Principles Evaluation: Usability - Inclusive Design - Information Architecture](#ux-heuristics--principles-evaluation-usability---inclusive-design---information-architecture)
         - [PROBLEMA #1: Ausencia de atajos de rutas habituales al iniciar un desplazamiento en `Mi Trayecto`](#problema-1-ausencia-de-atajos-de-rutas-habituales-al-iniciar-un-desplazamiento-en-mi-trayecto)
@@ -216,8 +237,12 @@ Se organizaron los aportes del equipo mediante ramas de funcionalidades y Pull R
         - [PROBLEMA #4: Falta de un mapa desplegable dentro de las tarjetas de `Monitoreo en Vivo`](#problema-4-falta-de-un-mapa-desplegable-dentro-de-las-tarjetas-de-monitoreo-en-vivo)
         - [PROBLEMA #5: Etiquetas de enumeraciones en inglés (`DELIVERED`, `FAILED`, `MOTORCYCLE`) y subtítulos HTTP visibles en español](#problema-5-etiquetas-de-enumeraciones-en-inglés-delivered-failed-motorcycle-y-subtítulos-http-visibles-en-español)
   - [5.4. Video About-the-Product](#54-video-about-the-product)
+    - [Pauta de Secuencias y Contenido del Video](#pauta-de-secuencias-y-contenido-del-video)
+    - [Información y Enlaces del Video About-the-Product](#información-y-enlaces-del-video-about-the-product)
 - [Conclusiones](#conclusiones)
 - [Video About-the-Team](#video-about-the-team)
+      - [Información general y enlaces de publicación](#información-general-y-enlaces-de-publicación)
+      - [Pauta de secuencias de contenido](#pauta-de-secuencias-de-contenido)
 - [Bibliografía](#bibliografía)
 - [Anexos](#anexos)
 
@@ -1968,104 +1993,10 @@ Class Diagram - Safe Commute Incident Management.
 
 `CommunityMap` actúa como la entidad agregadora para la consulta espacial. `ServicePoint` representa los servicios verificados con atención diurna, nocturna o continua, sin restringirlos a establecimientos de 24 horas. Cada servicio conserva su zona horaria y sus intervalos semanales de atención mediante el objeto de valor `ServiceOpeningInterval`, para determinar si está abierto en el momento consultado. `RiskZone` modela los puntos de peligro reportados y `RouteRating` registra la calificación de seguridad asignada a las rutas una vez finalizado el desplazamiento.
 
-Class Diagram - Community Intelligence.
 
-```mermaid
-classDiagram
-    direction TB
-    class CommunityMap {
-        <<AggregateRoot>>
-        -UUID mapId
-        -String currentRegion
-        +loadActiveServices(Float radius, DateTime referenceTime) List~ServicePoint~
-        +loadRiskZones(Float radius) List~RiskZone~
-        +registerServicePoint(ServicePoint newService) void
-        +reportRiskZone(RiskZone newZone) void
-    }
-    class ServicePoint {
-        <<Entity>>
-        -UUID serviceId
-        -String name
-        -ServiceType type
-        -Float latitude
-        -Float longitude
-        -Integer trustScore
-        -Boolean isVerified
-        -String timeZone
-        +upvote() void
-        +downvote() void
-        +verifyStatus() Boolean
-        +isOpenAt(DateTime referenceTime) Boolean
-    }
-    class ServiceOpeningInterval {
-        <<ValueObject>>
-        -Integer dayOfWeek
-        -LocalTime opensAt
-        -LocalTime closesAt
-        -Boolean closesNextDay
-        -Boolean is24Hours
-    }
-    class RiskZone {
-        <<Entity>>
-        -UUID zoneId
-        -String description
-        -RiskLevel riskLevel
-        -Float latitude
-        -Float longitude
-        -DateTime reportedAt
-        +confirmRisk() void
-        +resolveRisk() void
-    }
-    class RouteRating {
-        <<Entity>>
-        -UUID ratingId
-        -UUID commuteId
-        -Integer score
-        -String comments
-        -DateTime createdAt
-        +submitRating() void
-    }
-    class ServiceType {
-        <<enumeration>>
-        PHARMACY
-        GAS_STATION
-        HOSPITAL
-        POLICE_STATION
-    }
-    class RiskLevel {
-        <<enumeration>>
-        LOW
-        MEDIUM
-        HIGH
-    }
-    class ServicePointReported {
-        <<DomainEvent>>
-        +UUID serviceId
-        +UUID reportedBy
-        +DateTime timestamp
-    }
-    class DangerSpotReported {
-        <<DomainEvent>>
-        +UUID zoneId
-        +String riskLevel
-        +DateTime timestamp
-    }
-    class RouteSafetyRated {
-        <<DomainEvent>>
-        +UUID commuteId
-        +Integer score
-        +DateTime timestamp
-    }
-    CommunityMap "1" --> "0..*" ServicePoint : displays
-    CommunityMap "1" --> "0..*" RiskZone : displays
-    CommunityMap "1" o-- "0..*" RouteRating : aggregates
-    ServicePoint "1" *-- "1..*" ServiceOpeningInterval : opening hours
-    ServicePoint --> ServiceType : type
-    RiskZone --> RiskLevel : risk level
-    CommunityMap ..> ServicePointReported : generates
-    CommunityMap ..> DangerSpotReported : generates
-    CommunityMap ..> RouteSafetyRated : generates
-```
+<img src="resources/imgs/community intelligence.png"
+     alt="Class Diagram - Safe Commute and Incident Management"
+     style="">
 
 Los horarios se expresan en la zona horaria del establecimiento, inicialmente `America/Lima`. `dayOfWeek` identifica el día de apertura (1 = lunes, 7 = domingo); se admiten varios intervalos por día y la ausencia de intervalos indica cierre. `closesNextDay` permite representar, por ejemplo, una apertura del lunes a las 22:00 con cierre el martes a las 06:00. `is24Hours` identifica atención continua durante ese día. Las consultas consideran también los intervalos iniciados el día anterior; no se deduce disponibilidad únicamente de la categoría o del turno del trabajador.
 
@@ -2143,70 +2074,8 @@ Database Diagram - Safe Commute Incident Management.
 
 El modelo persiste ubicaciones geoespaciales como `services` y `risk_zones`. `services.time_zone` y la tabla `service_opening_intervals` permiten consultar la disponibilidad de establecimientos con atención diurna, nocturna o continua. Para garantizar la confiabilidad comunitaria, se emplean las tablas transaccionales `service_validations` y `risk_zone_confirmations`, que evitan votos duplicados por parte del mismo trabajador. Las encuestas de los desplazamientos se almacenan en `route_ratings`. Esta ampliación corresponde al diseño de persistencia propuesto; su implementación se documentará con las evidencias del desarrollo.
 
-Database Diagram - Community Intelligence.
-
-```mermaid
-erDiagram
-    services ||--|{ service_opening_intervals : defines
-    services ||--o{ service_validations : receives
-    risk_zones ||--o{ risk_zone_confirmations : receives
-    services {
-        uuid id PK
-        uuid reported_by
-        varchar name
-        varchar category
-        numeric latitude
-        numeric longitude
-        int verification_score
-        varchar status
-        varchar time_zone
-        timestamptz created_at
-        timestamptz updated_at
-    }
-    service_opening_intervals {
-        uuid id PK
-        uuid service_id FK
-        smallint day_of_week
-        time opens_at
-        time closes_at
-        boolean closes_next_day
-        boolean is_24_hours
-    }
-    service_validations {
-        uuid id PK
-        uuid service_id FK
-        uuid worker_id
-        boolean is_positive
-        timestamptz created_at
-    }
-    risk_zones {
-        uuid id PK
-        uuid reported_by
-        varchar risk_category
-        text description
-        numeric latitude
-        numeric longitude
-        varchar status
-        timestamptz reported_at
-        timestamptz expires_at "nullable"
-    }
-    risk_zone_confirmations {
-        uuid id PK
-        uuid risk_zone_id FK
-        uuid worker_id
-        boolean is_confirmed
-        timestamptz created_at
-    }
-    route_ratings {
-        uuid id PK
-        uuid commute_id
-        uuid worker_id
-        int safety_score
-        varchar lighting_quality "nullable"
-        text comments "nullable"
-        timestamptz created_at
-    }
-```
+<img src="resources/imgs/comunitydb.png"
+     style="">
 
 `service_opening_intervals` traduce el objeto de valor `ServiceOpeningInterval` a persistencia. Sus columnas son obligatorias; `day_of_week` está entre 1 y 7 y `service_id` referencia a `services.id`. Un intervalo normal exige `closes_at > opens_at`; uno que cruza medianoche exige `closes_next_day = true` y `closes_at < opens_at`. Para atención continua se utiliza `is_24_hours = true`, con ambas horas en `00:00` y `closes_next_day = true`. No se admiten intervalos superpuestos del mismo servicio, incluso al cruzar el límite semanal, ni intervalos adicionales en un día cubierto por atención continua. `time_zone` es obligatoria y contiene una zona IANA válida, inicialmente `America/Lima`.
 
@@ -3055,7 +2924,7 @@ En el panel de administración de Render se definieron las variables de entorno 
 
 ![Backend](resources/imgs/backendsprint3.png)
 
-![Frontend](resources/imgs/firebasesprint3.png)
+![Backend](resources/imgs/firebase.png)
 
 
 **5. Direcciones públicas de acceso:**
@@ -3090,6 +2959,220 @@ La siguiente tabla resume los aportes específicos de cada integrante registrado
 | Dextre Flores, Leonardo Felix (`leo-dex45`) | Community & Moderation 24h | `TS-07`, `TS-08`, `TS-09` (`TK-13`–`TK-17`) | `feature/community-map-moderation` | `[hash-leonardo]` | `PR #[N]` | `Matthewnhfe` | Locales 24h, `trustScore`, avisos OSM y cola de moderación integrados en `develop`. |
 | Ramirez Rodriguez, Mauricio Joao (`MauRicio1321rr`) | Sleep Wellness | `TS-10` (`TK-18`, `TK-19`) | `feature/sleep-wellness` | `[hash-mauricio]` | `PR #[N]` | `Yam-1CG` | Sesiones de sueño anti-solapamiento, meta diaria y resumen semanal integrados en `develop`. |
 | Salcedo Correa, Carlos Matthew (`Matthewnhfe`) | Subscriptions, RFC 9457 & Deploy | `TS-02`, `TS-11` (`TK-03`, `TK-04`, `TK-20`–`TK-22`) | `feature/subscriptions-rfc9457-deploy` | `[hash-carlos]` | `PR #[N]` | `anacamilapatricio-sketch` | `GlobalExceptionHandler` RFC 9457, pagos offline, Swagger y Dockerfile desplegados en `main`/Render. |
+
+### 5.2.4. Sprint 4
+
+#### 5.2.4.1. Sprint Planning 4.
+
+El Sprint Planning 4 se llevó a cabo el **25 de noviembre de 2026** mediante reunión virtual en **Discord**, bajo el liderazgo de **Carlos Matthew Salcedo Correa**. Esta iteración de cierre (*Release Review – TB2*) tuvo como enfoque central tres pilares estratégicos: (1) la **implementación integral del subsistema de Identity and Access Management (IAM)** tanto en el **backend** (Spring Security, emisión y validación de tokens JWT con HMAC-SHA256 mediante JJWT, cifrado BCrypt y endpoints de autenticación) como en el **frontend** (pantalla de inicio de sesión, registro y recuperación de contraseña, persistencia de sesión JWT, *route guards* e interceptor HTTP Bearer); (2) la consolidación y entrega final de los materiales audiovisuales **About-the-Product** y **About-the-Team** integrados con la Landing Page; y (3) la estabilización del producto en su versión **`v1.1.0`** incorporando el despacho policial según severidad de incidentes en tres niveles y depurando módulos fuera de prioridad (*Sleep Wellness*) para reforzar el foco en seguridad de trayectos y cobertura comunitaria 24 horas.
+
+| Sprint # | Sprint 4 |
+| :--- | :--- |
+| **Sprint Planning Background** | |
+| **Date** | 2026-11-25 |
+| **Time** | 09:00 PM |
+| **Location** | Reunión virtual mediante Discord |
+| **Prepared By** | Salcedo Correa, Carlos Matthew |
+| **Attendees (to planning meeting)** | Salcedo Correa, Carlos Matthew; Patricio Farias, Ana Camila; Cano Gomez, Yam Antony; Dextre Flores, Leonardo Felix; Ramirez Rodriguez, Mauricio Joao |
+| **Sprint 3 Review Summary** | En el Sprint 3 se desplegó el RESTful API en Java 21 / Spring Boot 3 con persistencia en PostgreSQL (Clever Cloud) y contenedores Docker en Render, validando el flujo End-to-End desde Angular 18 en Firebase Hosting. Asimismo, se ejecutaron seis entrevistas de validación y la evaluación heurística. Quedó pendiente habilitar la capa de autenticación real (que operaba en modo diferido mediante `X-Actor-Id` con `app.security.enabled=false`) y producir las versiones definitivas de los videos *About-the-Product* y *About-the-Team* para el cierre TB2. |
+| **Sprint 3 Retrospective Summary** | Durante la retrospectiva en Discord, el equipo destacó la solidez de la arquitectura DDD multicapa y la fluidez del flujo GitFlow, pero identificó como oportunidad de mejora eliminar la dependencia de actores predeterminados en desarrollo, simplificar la navegación del portal retirando módulos secundarios de menor uso (*Sleep Wellness*) en favor de la cobertura 24h y la respuesta policial ante emergencias, y reforzar las pruebas automatizadas (JUnit/MockMvc y Vitest) antes de liberar el release `v1.1.0`. |
+| **Sprint Goal & User Stories** | |
+| **Sprint 4 Goal** | Nuestro enfoque está en habilitar la autenticación y autorización real mediante IAM (JWT) en el backend y frontend de Noxway, consolidar el despacho de emergencias de tres niveles en la versión `v1.1.0` y entregar las versiones finales de los videos *About-the-Product* y *About-the-Team* integrados en la Landing Page. Creemos que esto brinda a los trabajadores de turnos diurnos/nocturnos y a sus contactos de confianza un acceso seguro, personalizado y listo para producción, además de comunicar con claridad el valor del producto y el proceso de ingeniería del equipo. Esto se confirmará cuando un usuario pueda registrarse, iniciar sesión con token JWT, navegar por rutas protegidas con `authGuard` e interceptor Bearer, recibir respuestas `401 Unauthorized` RFC 9457 ante peticiones sin credenciales, ejecutar exitosamente las pruebas automatizadas en backend y frontend, y visualizar ambos videos finales publicados e incrustados en la Landing Page. |
+| **Sprint 4 Velocity** | 21 Story Points |
+| **Sum of Story Points** | 20 Story Points |
+
+#### 5.2.4.2. Aspect Leaders and Collaborators.
+
+Para garantizar la ejecución ordenada del Sprint 4 y la coordinación continua mediante sesiones en **Discord**, se definió la matriz de liderazgo y colaboración (**LACX**) asignando un líder (**L**) por cada aspecto técnico y audiovisual de cierre, mientras los demás integrantes actuaron como colaboradores (**C**):
+
+| Team Member (Last Name, First Name) | GitHub Username | Sprint 4 Lead & IAM Backend (Spring Security / JWT) | IAM Frontend (Angular Guards, Interceptor & Auth UI) | Release `v1.1.0` (3-Tier Severity & Scope Cleanup) | Video *About-the-Product* & Landing Page | Video *About-the-Team* & Documentación TB2 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| Salcedo Correa, Carlos Matthew | `Matthewnhfe` | **L** | **L** | **L** | C | C |
+| Patricio Farias, Ana Camila | `anacamilapatricio-sketch` | C | C | C | **L** | C |
+| Dextre Flores, Leonardo Felix | `leo-dex45` | C | C | C | C | **L** |
+| Cano Gomez, Yam Antony | `Yam-1CG` | C | C | C | **L** | C |
+| Ramirez Rodriguez, Mauricio Joao | `MauRicio1321rr` | C | C | C | C | **L** |
+
+**Distribución de responsabilidades durante el Sprint 4 (coordinada en Discord):**
+* **Carlos Matthew Salcedo Correa (`Matthewnhfe`) — Líder del Sprint 4:** Lideró la planificación en Discord desde el 25 de noviembre y ejecutó la implementación completa de IAM en `noxway-platform` (JJWT HMAC-SHA256, cadena de filtros Spring Security, `UnauthorizedError` RFC 9457, `AuthenticationCommandService`, `ProfileDirectoryFacade` y endpoints `/api/v1/auth/*`) y en `Noxway-Frontend` (pantalla de inicio de sesión, registro y recuperación de contraseña, persistencia JWT, `authGuard`, interceptor Bearer, suites Vitest), además de la migración `V6`, la severidad de incidentes de 3 niveles con despacho a comisarías de Lima y el empaquetado de `release/v1.1.0`.
+* **Ana Camila Patricio Farias (`anacamilapatricio-sketch`):** Lideró la actualización final y guionización del video *About-the-Product* incorporando el flujo real de autenticación IAM y despacho de emergencias, validó los escenarios de *Commuting & Companion* y aportó su testimonio ante cámara para *About-the-Team*.
+* **Yam Antony Cano Gomez (`Yam-1CG`):** Co-lideró la integración final de recursos audiovisuales en la Landing Page, verificó la consistencia de credenciales y perfiles en `ProfileDirectoryFacade` y participó en la grabación y revisión del material *About-the-Team*.
+* **Leonardo Felix Dextre Flores (`leo-dex45`):** Lideró la consolidación del informe final TB2 (actualización de versiones, `Student Outcome`, Sprint 4, Conclusiones finales y trazabilidad), verificó las evidencias de commits y colaboró en la estructura y testimonio de *About-the-Team*.
+* **Mauricio Joao Ramirez Rodriguez (`MauRicio1321rr`):** Co-lideró la retrospectiva audiovisual para *About-the-Team*, validó la coherencia visual de la pantalla limpia de autenticación respecto a las *Style Guidelines* y contribuyó en la revisión de la documentación final TB2.
+
+#### Vinculación del Sprint Planning 4 (25/11/2026) con Historias, Estimaciones y Criterios de Aceptación
+
+| ID Backlog | ID Sprint 4 | Historia / Alcance | Story Points | Tareas | Responsable | Criterio de Aceptación Verificado | Estado | Evidencia de Aceptación |
+| :--- | :--- | :--- | :---: | :--- | :--- | :--- | :---: | :--- |
+| `US-01`, `US-02`, `US-03` / `TS-01` | `US-IAM001` | Autenticación JWT Backend (`sign-in`, `sign-up`, `sign-out`, `password-reset`) y Spring Security | 5 | `TK-23`, `TK-24`, `TK-25` | Carlos Salcedo | `POST /api/v1/auth/sign-in` y `sign-up` emiten JWT HMAC-SHA256; rutas protegidas devuelven `401` RFC 9457 sin token válido. | Done | Commits `99e7f6a`–`8c2a925` + JUnit `2e5d770` |
+| `US-01`, `US-02`, `US-03` | `US-IAM002` | Login, registro, recuperación de contraseña, `authGuard` e interceptor Bearer en Angular | 5 | `TK-26`, `TK-27`, `TK-28` | Carlos Salcedo | Las rutas privadas redirigen a `/auth/login` sin sesión; el interceptor adjunta `Authorization: Bearer <token>`; Vitest pasa sin acceso directo a `localStorage`. | Done | Commits `e683d63`–`a2b3871` + Vitest `858425e` |
+| `US-12`, `US-14`, `TS-06` | `US-EMG003` | Severidad de incidentes en 3 niveles, despacho policial y depuración *Sleep Wellness* (`v1.1.0`) | 4 | `TK-29`, `TK-30` | Carlos Salcedo / Ana Camila Patricio | Migración `V6` elimina `wellness` y añade severidad; `POST /incidents` despacha a la comisaría más cercana; dashboard muestra KPI de cobertura 24h. | Done | Commits `db3eb81`, `34412ac`–`e663cb7`, `11a867e`, `c2be536` |
+| `US-31` / Anexo C | `US-MKT001` | Producción final del video *About-the-Product* e incrustación en Landing Page | 3 | `TK-31`, `TK-32` | Ana Camila Patricio / Yam Cano | Video de 1–3 min con flujo real (IAM + seguridad), testimonios de ambos segmentos, publicado en Stream/YouTube e incrustado en Landing Page. | Done | Sección 5.4 + Landing Page |
+| Anexo C / TB2 | `US-DOC001` | Producción final del video *About-the-Team*, retrospectiva y cierre documental TB2 | 3 | `TK-33`, `TK-34` | Leonardo Dextre / Mauricio Ramirez | Video con retrospectiva Sprints 1–4 y testimonio de los 5 integrantes en Stream/YouTube; informe `Report` actualizado a `v4.0` para TB2. | Done | Sec. *About-the-Team* + `README.md` `v4.0` |
+| **Total Sprint 4** | — | **Velocidad objetivo: 21 SP \| Comprometido y completado: 20 SP** | **20 SP** | **12 tareas (`TK-23`–`TK-34`)** | **5 integrantes** | **100% de historias del Sprint 4 verificadas en `release/v1.1.0`** | **Done** | **Render + Firebase + GitHub Pages** |
+
+#### 5.2.4.3. Sprint Backlog 4.
+
+El Sprint Backlog 4 consolida las historias de usuario de autenticación (`US-01`, `US-02`, `US-03`), las actualizaciones de producto de la versión `v1.1.0` y los entregables audiovisuales y documentales de cierre (*About-the-Product* y *About-the-Team*). Cada historia fue descompuesta en tareas técnicas y de producción gestionadas en el tablero del equipo y sincronizadas durante las reuniones en Discord.
+
+**Tablero del Sprint Backlog 4 en Trello:**
+* **URL pública del tablero:** https://trello.com/invite/b/6b10ad1009832caa6db2061e/ATTIacada12404a138b7efa705467df5f67c25E6FBE7/noxway-sprint-4
+
+![sprint4](resources/imgs/sprint4.png)
+
+| Sprint # | Sprint 4 | | | | | | |
+| :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
+| **Story Id** | **Story Title** | **Task Id** | **Task Title** | **Task Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
+| **US-IAM001** | Autenticación JWT Backend y Spring Security | TK-23 | Servicio JWT (`JwtTokenService`) y `UnauthorizedError` | Incorporar dependencias JJWT, implementar generación/validación de tokens HMAC-SHA256 y agregar mensajes localizados `401 Unauthorized` bajo RFC 9457. | 5 | Carlos Salcedo | Done |
+| **US-IAM001** | Autenticación JWT Backend y Spring Security | TK-24 | Filtro Bearer, `ProfileDirectoryFacade` y `AuthenticationCommandService` | Habilitar cadena de filtros Spring Security con `Bearer` token, exponer consulta/registro de credenciales BCrypt y gestionar contexto de actor autenticado. | 6 | Carlos Salcedo | Done |
+| **US-IAM001** | Autenticación JWT Backend y Spring Security | TK-25 | Controlador REST `/api/v1/auth/*` y pruebas integrales | Implementar endpoints `sign-in`, `sign-up`, `sign-out` y `password-reset`, habilitar `app.security.enabled=true` y verificar ciclo de vida JWT mediante pruebas automatizadas. | 5 | Carlos Salcedo | Done |
+| **US-IAM002** | Acceso Seguro, Guards e Interceptor en Frontend | TK-26 | Persistencia de sesión JWT, `authGuard` e interceptor Bearer | Implementar almacenamiento seguro de sesión JWT, guardas de rutas en Angular y adjunción automática de cabecera `Authorization: Bearer` en peticiones HTTP. | 5 | Carlos Salcedo | Done |
+| **US-IAM002** | Acceso Seguro, Guards e Interceptor en Frontend | TK-27 | Pantalla de Login, Registro y Recuperación de Contraseña | Construir la interfaz responsiva para `US-01`, `US-02` y `US-03`, retirar la vista diferida obsoleta y depurar la pantalla de acceso eliminando credenciales rápidas de demostración. | 5 | Carlos Salcedo | Done |
+| **US-IAM002** | Acceso Seguro, Guards e Interceptor en Frontend | TK-28 | Actualización de pruebas unitarias en Vitest | Actualizar las especificaciones Vitest para validar `authGuard`, el flujo IAM y evitar accesos directos a `localStorage` en las pruebas. | 4 | Carlos Salcedo | Done |
+| **US-EMG003** | Severidad de 3 Niveles, Despacho Policial y Depuración `v1.1.0` | TK-29 | Migración V6, remoción de *Sleep Wellness* y ACL policial | Remover capas de *Sleep Wellness* en backend y frontend, ejecutar migración Flyway `V6`, crear `EmergencyServicesDirectory` ACL con comisarías de Lima y actualizar dashboard con KPI de cobertura 24h. | 6 | Carlos Salcedo | Done |
+| **US-EMG003** | Severidad de 3 Niveles, Despacho Policial y Depuración `v1.1.0` | TK-30 | Selector de severidad 3-tier y vista Companion | Integrar el selector de emergencia de 3 niveles en `commute`, mostrar grado de importancia y comisaría notificada en `companion` y generar el release `v1.1.0`. | 5 | Carlos Salcedo / Ana Camila Patricio | Done |
+| **US-MKT001** | Video *About-the-Product* Final y Landing Page | TK-31 | Grabación y edición final de *About-the-Product* | Actualizar el guion y captura de escenas reales incluyendo el acceso IAM y despacho de emergencias, manteniendo los testimonios de ambos segmentos objetivo (1–3 min). | 4 | Ana Camila Patricio | Done |
+| **US-MKT001** | Video *About-the-Product* Final y Landing Page | TK-32 | Publicación e incrustación en Landing Page | Publicar la versión final en Microsoft Stream y YouTube e incrustar el reproductor actualizado en la Landing Page. | 2 | Yam Cano | Done |
+| **US-DOC001** | Video *About-the-Team* Final y Cierre TB2 | TK-33 | Retrospectiva grupal y testimonios *About-the-Team* | Grabar las escenas de retrospectiva del Sprint 4 (reuniones en Discord, código IAM y despliegue `v1.1.0`) y los testimonios individuales ante cámara de los 5 integrantes. | 5 | Mauricio Ramirez / Todos | Done |
+| **US-DOC001** | Video *About-the-Team* Final y Cierre TB2 | TK-34 | Consolidación del Informe Final TB2 (`v4.0`) | Redactar Sprint 4, actualizar `Registro de Versiones`, `Student Outcome`, `Conclusiones`, `Bibliografía` y `Anexos` conforme al enunciado del proyecto. | 5 | Leonardo Dextre | Done |
+
+#### 5.2.4.4. Development Evidence for Sprint Review.
+
+Durante el Sprint 4, el desarrollo de la implementación IAM y de la versión **`v1.1.0`** se ejecutó aplicando **GitFlow** y **Conventional Commits** en los repositorios de backend y frontend bajo la organización `upc-pre-202620-1asi0730-7793`, integrando la rama de funcionalidad `feature/iam-emergency-severity-remove-wellness` (y `feature/clean-login-screen` en frontend) hacia `develop`, y consolidando la rama de lanzamiento `release/v1.1.0` hacia `main`.
+
+Las siguientes tablas registran los commits verificados en ambos repositorios el **1 de diciembre de 2026**:
+
+**Repositorio Backend (`noxway-platform`):**
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| :--- | :--- | :---: | :--- | :--- | :---: |
+| noxway-platform | feature/iam-emergency-severity-remove-wellness | `3eea952` | `refactor(wellness): remove sleep diary domain aggregates and repositories` | Elimina agregados de dominio y repositorios del módulo *Sleep Wellness*. | 01/12/2026 |
+| noxway-platform | feature/iam-emergency-severity-remove-wellness | `1510eae` | `refactor(wellness): remove sleep diary application commands and queries` | Retira comandos y consultas CQRS de la bitácora de descanso. | 01/12/2026 |
+| noxway-platform | feature/iam-emergency-severity-remove-wellness | `39a1701` | `refactor(wellness): remove sleep diary persistence adapters and entities` | Elimina adaptadores JPA y entidades de persistencia de *Sleep Wellness*. | 01/12/2026 |
+| noxway-platform | feature/iam-emergency-severity-remove-wellness | `1f9ae75` | `refactor(wellness): remove sleep diary REST controller and resources` | Retira el controlador REST y recursos HTTP del módulo *wellness*. | 01/12/2026 |
+| noxway-platform | feature/iam-emergency-severity-remove-wellness | `db3eb81` | `chore(db): add V6 migration dropping wellness schema and adding incident severity` | Agrega migración Flyway `V6` eliminando esquema `wellness` y agregando severidad de incidentes. | 01/12/2026 |
+| noxway-platform | feature/iam-emergency-severity-remove-wellness | `39700fe` | `feat(shared): add UnauthorizedError and localized IAM problem messages` | Añade `UnauthorizedError` y mensajes localizados (`es`/`en`) RFC 9457 para fallos IAM. | 01/12/2026 |
+| noxway-platform | feature/iam-emergency-severity-remove-wellness | `6a287c7` | `feat(profiles): expose credential lookup and registration in ProfileDirectoryFacade` | Expone búsqueda y registro de credenciales en la fachada ACL `ProfileDirectoryFacade`. | 01/12/2026 |
+| noxway-platform | feature/iam-emergency-severity-remove-wellness | `99e7f6a` | `feat(iam): add JJWT dependencies and HMAC-SHA256 JwtTokenService` | Integra dependencias JJWT e implementa `JwtTokenService` con firma HMAC-SHA256. | 01/12/2026 |
+| noxway-platform | feature/iam-emergency-severity-remove-wellness | `4ace096` | `feat(iam): enforce Spring Security bearer filter chain and unauthorized entry point` | Configura cadena de filtros Bearer en Spring Security y punto de entrada `401 Unauthorized`. | 01/12/2026 |
+| noxway-platform | feature/iam-emergency-severity-remove-wellness | `d64bb0d` | `feat(iam): implement authentication command service and actor context defaults` | Implementa `AuthenticationCommandService` y valores predeterminados del contexto de actor. | 01/12/2026 |
+| noxway-platform | feature/iam-emergency-severity-remove-wellness | `0330993` | `feat(iam): wire auth REST endpoints for sign-in, sign-up, sign-out and password reset` | Expone los endpoints REST `/api/v1/auth/sign-in`, `sign-up`, `sign-out` y `password-reset`. | 01/12/2026 |
+| noxway-platform | feature/iam-emergency-severity-remove-wellness | `8c2a925` | `feat(iam): enable security properties and seed BCrypt demo credentials` | Activa las propiedades de seguridad y registra credenciales semilla cifradas con BCrypt. | 01/12/2026 |
+| noxway-platform | feature/iam-emergency-severity-remove-wellness | `34412ac` | `feat(community): add EmergencyServicesDirectory ACL and seed Lima police stations` | Añade ACL `EmergencyServicesDirectory` y semilla de comisarías de Lima. | 01/12/2026 |
+| noxway-platform | feature/iam-emergency-severity-remove-wellness | `3bbf6ce` | `feat(commuting): add 3-tier severity and police dispatch fields to SafetyIncident` | Incorpora severidad en 3 niveles y atributos de despacho policial en `SafetyIncident`. | 01/12/2026 |
+| noxway-platform | feature/iam-emergency-severity-remove-wellness | `4866281` | `feat(commuting): dispatch critical emergency pings to nearest police station` | Implementa despacho automático de emergencias críticas hacia la comisaría más cercana. | 01/12/2026 |
+| noxway-platform | feature/iam-emergency-severity-remove-wellness | `e663cb7` | `feat(commuting): expose incident severity and police dispatch metadata in REST API` | Expone metadatos de severidad y comisaría notificada en los recursos REST de `commuting`. | 01/12/2026 |
+| noxway-platform | feature/iam-emergency-severity-remove-wellness | `2e5d770` | `test(platform): verify JWT IAM lifecycle, wellness removal and 3-tier police dispatch` | Verifica mediante pruebas automatizadas el ciclo de vida JWT IAM, remoción de *wellness* y despacho policial. | 01/12/2026 |
+| noxway-platform | develop | `3998d9a` | `Merge branch 'feature/iam-emergency-severity-remove-wellness' into develop` | Integra la rama funcional hacia `develop` con validación CI exitosa (`1 / 1`). | 01/12/2026 |
+| noxway-platform | release/v1.1.0 | `20683b1` | `chore(release): bump version to v1.1.0` | Actualiza la versión del artefacto backend a `v1.1.0`. | 01/12/2026 |
+| noxway-platform | main | `2a6b93e` | `Merge branch 'release/v1.1.0' into main` | Libera la versión `v1.1.0` a producción en `main` con verificación exitosa (`1 / 1`). | 01/12/2026 |
+
+**Repositorio Frontend (`Noxway-Frontend`):**
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| :--- | :--- | :---: | :--- | :--- | :---: |
+| Noxway-Frontend | feature/iam-emergency-severity-remove-wellness | `88e1986` | `chore(git): ignore local firebase cache directory` | Excluye el directorio de caché local de Firebase en `.gitignore`. | 01/12/2026 |
+| Noxway-Frontend | feature/iam-emergency-severity-remove-wellness | `bcb8e51` | `refactor(wellness): remove sleep diary domain, service and presentation files` | Elimina archivos de dominio, servicio y presentación del módulo *Sleep Wellness*. | 01/12/2026 |
+| noxway-frontend | feature/iam-emergency-severity-remove-wellness | `5325e6a` | `refactor(dashboard): replace sleep diary metrics with 24h coverage KPI` | Reemplaza métricas de sueño en el dashboard por indicador clave (KPI) de cobertura 24h. | 01/12/2026 |
+| Noxway-Frontend | feature/iam-emergency-severity-remove-wellness | `180e1ec` | `refactor(navigation): remove wellness route, sidebar item and translation keys` | Retira ruta, ítem de barra lateral y claves `i18n` de *wellness*. | 01/12/2026 |
+| Noxway-Frontend | feature/iam-emergency-severity-remove-wellness | `e683d63` | `feat(iam): enable IAM flag and support authenticated session persona` | Habilita el indicador IAM en entorno y soporta el perfil de persona autenticada. | 01/12/2026 |
+| Noxway-Frontend | feature/iam-emergency-severity-remove-wellness | `ade8b56` | `feat(iam): add JWT session persistence, route guards and bearer interceptor` | Implementa persistencia de sesión JWT, *route guards* e interceptor HTTP Bearer. | 01/12/2026 |
+| Noxway-Frontend | feature/iam-emergency-severity-remove-wellness | `098df1b` | `feat(iam): build login, registration and password recovery screen` | Construye la pantalla de inicio de sesión, registro y recuperación de contraseña. | 01/12/2026 |
+| Noxway-Frontend | feature/iam-emergency-severity-remove-wellness | `200ff5e` | `feat(shell): protect app routes with authGuard and add sign-out controls` | Protege las rutas de la aplicación con `authGuard` y añade controles de cierre de sesión. | 01/12/2026 |
+| Noxway-Frontend | feature/iam-emergency-severity-remove-wellness | `11a867e` | `feat(commute): add 3-tier emergency ping selector and police dispatch alert` | Añade selector de alerta de emergencia en 3 niveles y aviso de despacho policial en `commute`. | 01/12/2026 |
+| Noxway-Frontend | feature/iam-emergency-severity-remove-wellness | `c2be536` | `feat(companion): show incident importance degree and notified police station` | Muestra el grado de importancia del incidente y la comisaría notificada en `companion`. | 01/12/2026 |
+| Noxway-Frontend | feature/iam-emergency-severity-remove-wellness | `320cf34` | `test(frontend): update Vitest suites for IAM enforcement and wellness removal` | Actualiza las suites Vitest para validar reglas IAM y eliminación de *wellness*. | 01/12/2026 |
+| Noxway-Frontend | feature/iam-emergency-severity-remove-wellness | `6b651d9` | `refactor(iam): remove obsolete deferred IAM preview view` | Elimina la vista obsoleta de vista previa IAM diferida. | 01/12/2026 |
+| Noxway-Frontend | feature/iam-emergency-severity-remove-wellness | `858425e` | `test(frontend): avoid direct localStorage access in Vitest IAM specs` | Evita el acceso directo a `localStorage` en las pruebas unitarias IAM de Vitest. | 01/12/2026 |
+| Noxway-Frontend | develop | `1be6054` | `Merge branch 'feature/iam-emergency-severity-remove-wellness' into develop` | Integra la rama funcional en `develop`. | 01/12/2026 |
+| Noxway-Frontend | feature/clean-login-screen | `a2b3871` | `refactor(iam): remove hero banner and quick demo credentials from login screen` | Limpia la pantalla de acceso eliminando el banner y credenciales rápidas de demostración. | 01/12/2026 |
+| Noxway-Frontend | develop | `3450c82` | `Merge branch 'feature/clean-login-screen' into develop` | Integra la limpieza visual del login en `develop`. | 01/12/2026 |
+| Noxway-Frontend | release/v1.1.0 | `9ab8e7e` | `chore(release): bump version to v1.1.0` | Actualiza la versión del paquete frontend a `v1.1.0`. | 01/12/2026 |
+| Noxway-Frontend | main | `c57e40e` | `Merge branch 'release/v1.1.0' into main` | Publica el release `v1.1.0` en la rama principal `main`. | 01/12/2026 |
+
+#### 5.2.4.5. Execution Evidence for Sprint Review.
+
+En esta sección se documentan los resultados de ejecución del flujo completo de autenticación **IAM (JWT)** entre el frontend en Angular 18 y el backend en Spring Boot 3, así como la operación de emergencias en 3 niveles y la actualización de la Landing Page con los videos finales.
+
+**1. Flujo de Registro, Inicio de Sesión y Recuperación de Contraseña (`US-01`, `US-02`, `US-03`)**
+* Al acceder a la aplicación web sin sesión activa, `authGuard` redirige automáticamente a la vista de autenticación (`/auth/login`), la cual ofrece pestañas para **Iniciar Sesión**, **Crear Cuenta** (con selección de rol: Trabajador o Contacto de Confianza) y **Recuperar Contraseña**.
+* Al enviar credenciales válidas hacia `POST /api/v1/auth/sign-in`, el backend valida la contraseña cifrada con `BCrypt`, emite un token JWT firmado con `HMAC-SHA256` y retorna el perfil del usuario autenticado. El frontend persiste la sesión JWT y desbloquea la navegación en el portal correspondiente.
+
+![Login](resources/imgs/loginsprint4.png)
+
+**2. Protección de Rutas, Interceptor Bearer y Cierre de Sesión (`authGuard` + Spring Security)**
+* Todas las solicitudes HTTP salientes desde Angular hacia `/api/v1/**` incorporan automáticamente la cabecera `Authorization: Bearer <token>` mediante el interceptor HTTP.
+* Ante peticiones sin token o con token expirado/inválido, el punto de entrada de Spring Security responde con código `401 Unauthorized` en formato `ProblemDetail` RFC 9457 localizado según `Accept-Language`. Desde la barra de navegación, el usuario dispone del control de cierre de sesión (`sign-out`), el cual invalida la sesión local y redirige a la pantalla de acceso.
+
+![Swagger](resources/imgs/IAMswagger.png)
+
+**3. Severidad de Emergencia en 3 Niveles, Despacho Policial y Dashboard 24h (`v1.1.0`)**
+* Durante un trayecto activo en `Mi Trayecto`, el trabajador selecciona entre tres grados de severidad de incidente y, en eventos críticos, el backend consulta el ACL `EmergencyServicesDirectory` para despachar la alerta hacia la comisaría de Lima más cercana, visualizándose el grado de importancia y la comisaría notificada en tiempo real en el *Companion Portal*.
+* El dashboard principal del trabajador muestra el indicador de cobertura de locales 24h en reemplazo de las métricas de sueño retiradas en la versión `v1.1.0`.
+
+![Mi trayecto](resources/imgs/mitrayecto.png)
+
+**4. Ejecución de Pruebas Automatizadas (JUnit / MockMvc y Vitest)**
+* Se ejecutaron las suites de pruebas automatizadas verificando el ciclo completo de autenticación JWT (`sign-up`, `sign-in`, `sign-out`, `password-reset`), la denegación `401`, el despacho policial de 3 niveles y los *guards* e interceptores en Vitest (`2e5d770`, `320cf34`, `858425e`).
+* **Enlace a video de demostración de ejecución y navegación (Sprint 4):** `[INSERTAR ENLACE DE MICROSOFT STREAM DEL VIDEO DE NAVEGACIÓN SPRINT 4]`
+
+#### 5.2.4.6. Services Documentation Evidence for Sprint Review.
+
+Con la activación de **Spring Security** y **JWT (`app.security.enabled=true`)** en el Sprint 4, la especificación **OpenAPI 3.0 / Swagger UI** (`https://noxway-backend.onrender.com/swagger-ui.html`) fue actualizada para incorporar el esquema de seguridad **`Bearer Authentication (JWT)`** y habilitar los endpoints definitivos del Bounded Context de **IAM**, además de la extensión de severidad y despacho policial en `commuting` y la remoción de los endpoints de `wellness` en la migración `V6`.
+
+* **URL de documentación local:** http://localhost:8080/swagger-ui.html
+* **Especificación OpenAPI desplegada:** https://noxway-backend.onrender.com/swagger-ui.html
+* **Repositorio de Web Services:** https://github.com/upc-pre-202620-1asi0730-7793/noxway-platform
+
+| Acción | Método HTTP | Ruta del Endpoint | Parámetros / Cuerpo de Solicitud | Ejemplo de Respuesta (JSON) | Explicación y Códigos de Estado |
+| :--- | :---: | :--- | :--- | :--- | :--- |
+| Consultar estado IAM | GET | `/api/v1/auth/status` | Público (`Accept-Language` opcional) | `{"securityEnabled":true,"mode":"JWT_BEARER_ENFORCED"}` | Informa que la seguridad JWT se encuentra activa en producción. `200 OK`. |
+| Registrar cuenta (`US-01`) | POST | `/api/v1/auth/sign-up` | `{"fullName":"Jorge Huamán","email":"jorge@noxway.pe","password":"***","role":"WORKER","phone":"+51999888777"}` | `{"token":"eyJhbGciOiJIUzI1NiJ9...","userId":"...","role":"WORKER"}` | Crea la cuenta en `ProfileDirectoryFacade` con contraseña cifrada en BCrypt y devuelve JWT válido. `201 Created`, `409 Conflict` (correo duplicado), `400 Bad Request`. |
+| Iniciar sesión (`US-02`) | POST | `/api/v1/auth/sign-in` | `{"email":"jorge@noxway.pe","password":"***"}` | `{"token":"eyJhbGciOiJIUzI1NiJ9...","expiresIn":86400,"user":{"id":"...","fullName":"Jorge Huamán","role":"WORKER"}}` | Autentica credenciales BCrypt y emite token JWT HMAC-SHA256. `200 OK`, `401 Unauthorized` (RFC 9457 `UnauthorizedError`). |
+| Cerrar sesión | POST | `/api/v1/auth/sign-out` | Cabecera `Authorization: Bearer <token>` | `{"message":"Session terminated successfully"}` | Registra el cierre de sesión del actor autenticado. `200 OK`, `401 Unauthorized`. |
+| Recuperar contraseña (`US-03`) | POST | `/api/v1/auth/password-reset` | `{"email":"jorge@noxway.pe","newPassword":"***"}` | `{"status":"PASSWORD_RESET_COMPLETED"}` | Procesa la solicitud de restablecimiento de credenciales para el correo registrado. `200 OK`, `404 Not Found` (correo no registrado). |
+| Emitir incidente con severidad y despacho policial | POST | `/api/v1/commutes/{id}/incidents` | Cabecera `Authorization: Bearer <token>`; Cuerpo: `{"severity":"CRITICAL","type":"SOS","latitude":-12.086,"longitude":-77.034,"notes":"Emergencia en ruta"}` | `{"id":"...","severity":"CRITICAL","dispatchedPoliceStation":"Comisaría PNP Petit Thouars","status":"OPEN"}` | Registra el incidente con severidad en 3 niveles y en emergencias críticas despacha hacia la comisaría más cercana vía `EmergencyServicesDirectory`. `201 Created`, `401 Unauthorized`. |
+
+* **Nota de evolución de API (`v1.1.0`):** Mediante la migración Flyway `V6` (`db3eb81`) y los commits de refactorización en backend (`1f9ae75`), los endpoints bajo `/api/v1/wellness/**` fueron retirados del contrato OpenAPI al priorizar el alcance en seguridad IAM, trayectos y monitoreo 24h.
+* *Evidencia en Swagger UI:* `<!-- [INSERTAR CAPTURA DE SWAGGER UI MOSTRANDO EL BOTÓN AUTHORIZE (JWT) Y PRUEBA DE /api/v1/auth/sign-in] -->`
+
+#### 5.2.4.7. Software Deployment Evidence for Sprint Review.
+
+Al cierre del Sprint 4 se desplegó la versión definitiva **`v1.1.0`** de todos los productos digitales de Noxway tras integrar `release/v1.1.0` en la rama `main` de cada repositorio:
+
+1. **Backend (`noxway-platform` en Render + PostgreSQL en Clever Cloud):**
+   * Al integrarse el commit `2a6b93e` en `main`, Render reconstruyó la imagen Docker multi-stage ejecutando automáticamente la migración **Flyway `V6`** sobre PostgreSQL (eliminando el esquema `wellness`, añadiendo las columnas de severidad/despacho policial y sembrando las credenciales BCrypt iniciales y comisarías de Lima).
+   * Se habilitaron en producción las variables de entorno de seguridad (`APP_SECURITY_ENABLED=true` y secreto HMAC-SHA256 para firma JWT), exponiendo los endpoints protegidos en `https://noxway-backend.onrender.com/swagger-ui.html`.
+2. **Frontend Web (`Noxway-Frontend` en Firebase Hosting):**
+   * Tras integrar el commit `c57e40e` (`v1.1.0`) en `main`, se compiló la aplicación Angular 18 en modo producción con `iamEnabled: true` y se desplegó en Firebase Hosting (`https://noxway-frontend.web.app/`).
+3. **Landing Page (`Landing-Page` en GitHub Pages):**
+   * Se actualizó la sección multimedia de la Landing Page (`https://upc-pre-202620-1asi0730-7793.github.io/Landing-Page/`) incrustando las versiones finales de los videos **About-the-Product** y **About-the-Team** alojadas en YouTube y manteniendo la redirección consistente de los *call-to-action* hacia la pantalla de acceso/registro de la aplicación web.
+
+![Deployment](resources/imgs/render.png)
+
+#### 5.2.4.8. Team Collaboration Insights during Sprint.
+
+Durante el Sprint 4, el equipo mantuvo una comunicación síncrona continua a través de sesiones en **Discord** convocadas y moderadas por el líder del sprint, **Carlos Matthew Salcedo Correa**, desde el 25 de noviembre hasta el lanzamiento final de la versión `v1.1.0` el 1 de diciembre de 2026. Las decisiones de arquitectura IAM, limpieza de alcance y guiones audiovisuales se acordaron en dichas sesiones y se reflejaron mediante flujo **GitFlow** (`feature/*` → `develop` → `release/v1.1.0` → `main`) con verificación de *checks* en GitHub.
+
+| Integrante | Usuario de GitHub | Aportes Registrados en el Sprint 4 |
+| :--- | :--- | :--- |
+| **Salcedo Correa, Carlos Matthew** | `Matthewnhfe` | Líder del Sprint 4. Diseño e implementación completa de IAM en `noxway-platform` (JJWT HMAC-SHA256, Spring Security Bearer filter chain, `AuthenticationCommandService`, `ProfileDirectoryFacade`, endpoints `/api/v1/auth/*`, `UnauthorizedError` RFC 9457) y en `Noxway-Frontend` (login/registro/recuperación, persistencia JWT, `authGuard`, interceptor Bearer, Vitest), migración `V6`, severidad 3-tier con despacho policial, depuración de *Sleep Wellness* y liberación `release/v1.1.0` en `main`. |
+| **Patricio Farias, Ana Camila** | `anacamilapatricio-sketch` | Participación en reuniones de Discord, validación funcional de los flujos de severidad de emergencia en 3 niveles y portal *Companion* bajo JWT, liderazgo del guion y edición final del video *About-the-Product* y testimonio en *About-the-Team*. |
+| **Dextre Flores, Leonardo Felix** | `leo-dex45` | Participación en reuniones de Discord, documentación integral del Sprint 4 en el repositorio `Report` (`v4.0`), actualización de `Student Outcome` (AV2/TB2), trazabilidad, conclusiones finales y grabación de testimonio para *About-the-Team*. |
+| **Cano Gomez, Yam Antony** | `Yam-1CG` | Participación en reuniones de Discord, verificación de contratos de credenciales y perfiles en `ProfileDirectoryFacade` bajo IAM, apoyo en la incrustación de videos en la Landing Page y testimonio en *About-the-Team*. |
+| **Ramirez Rodriguez, Mauricio Joao** | `MauRicio1321rr` | Participación en reuniones de Discord, revisión de consistencia visual de la pantalla de autenticación según las *Style Guidelines*, coordinación de la retrospectiva audiovisual y testimonio para *About-the-Team*. |
+
+![Insight sprint4](resources/imgs/insightsprint4.png)
+
+#### Matriz Auditable de Colaboración — Sprint 4 (IAM, Release `v1.1.0`, Videos y Cierre TB2)
+
+| Integrante (GitHub) | Aspecto Liderado | Historias / Tareas | Rama / Repositorio | Evidencia Verificada | Estado |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| Salcedo Correa, Carlos Matthew (`Matthewnhfe`) | Líder Sprint 4, IAM Backend/Frontend y Release `v1.1.0` | `US-IAM001`, `US-IAM002`, `US-EMG003` (`TK-23`–`TK-30`) | `feature/iam-emergency-severity-remove-wellness`, `feature/clean-login-screen`, `release/v1.1.0` (`noxway-platform` & `Noxway-Frontend`) | Commits `3eea952`–`2a6b93e` (Backend) y `88e1986`–`c57e40e` (Frontend) | Aceptado |
+| Patricio Farias, Ana Camila (`anacamilapatricio-sketch`) | Video *About-the-Product* y validación *Commuting/Companion* | `US-MKT001`, `US-EMG003` (`TK-30`, `TK-31`) | `Landing-Page` / `Report` | Guion, edición de video promocional y validación de despacho policial | Aceptado |
+| Cano Gomez, Yam Antony (`Yam-1CG`) | Incrustación en Landing Page y validación `ProfileDirectory` | `US-MKT001` (`TK-32`) | `Landing-Page` / `Report` | Verificación de perfiles IAM y publicación multimedia en Landing Page | Aceptado |
+| Dextre Flores, Leonardo Felix (`leo-dex45`) | Documentación Sprint 4 y Consolidación Final TB2 | `US-DOC001` (`TK-34`) | `Report` | Versión `4.0` de `README.md`, `Student Outcome`, Conclusiones y Trazabilidad | Aceptado |
+| Ramirez Rodriguez, Mauricio Joao (`MauRicio1321rr`) | Video *About-the-Team* y revisión de guías de estilo | `US-DOC001` (`TK-33`) | `Report` / `Landing-Page` | Retrospectiva audiovisual Sprints 1–4 y revisión visual de login | Aceptado |
 
 ## 5.3. Validation Interviews
 
