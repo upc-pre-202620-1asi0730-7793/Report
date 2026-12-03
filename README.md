@@ -48,6 +48,7 @@
 | 2.1 | 2026-11-04 | Noctiva | Adaptación transversal de los textos del informe para trabajadores de turnos diurnos y nocturnos. |
 | 3.0 | 2026-11-15 | Noctiva | Documentación del Sprint 3 en el Capítulo V: RESTful API en Java 21/Spring Boot 3, persistencia en PostgreSQL, despliegue con Docker en Render, entrevistas de validación y videos. |
 | 3.1 | 2026-12-02 | Noctiva | Cierre de observaciones de la revisión AV2: matriz maestra de trazabilidad, evidencias E2E (Angular → API → PostgreSQL), matriz auditable de colaboración, mapeo DDD táctico, síntesis de entrevistas, corrección de arquitectura C4 (4.6.3) y depuración editorial. |
+| 4.0 | 2026-12-02 | Noctiva | Documentación del Sprint 4 (TB2 - Release Review): implementación integral de IAM (JWT + Spring Security en backend y guards/interceptor/login en frontend), consolidación de release `v1.1.0` (severidad de incidentes en 3 niveles con despacho policial y remoción de *Sleep Wellness*), actualización final de videos *About-the-Product* y *About-the-Team*, Student Outcome (AV2/TB2) y Anexos. |
 
 
 # Project Report Collaboration Insights 
@@ -240,6 +241,11 @@ Se organizaron los aportes del equipo mediante ramas de funcionalidades y Pull R
     - [Pauta de Secuencias y Contenido del Video](#pauta-de-secuencias-y-contenido-del-video)
     - [Información y Enlaces del Video About-the-Product](#información-y-enlaces-del-video-about-the-product)
 - [Conclusiones](#conclusiones)
+    - [Conclusiones del Proyecto](#conclusiones-del-proyecto)
+    - [Recomendaciones](#recomendaciones)
+      - [1. Recomendaciones de Producto y Experiencia de Usuario (Corto Plazo — Cierre de Hallazgos Heurísticos)](#1-recomendaciones-de-producto-y-experiencia-de-usuario-corto-plazo--cierre-de-hallazgos-heurísticos)
+      - [2. Recomendaciones Técnicas y de Seguridad (Mediano Plazo)](#2-recomendaciones-técnicas-y-de-seguridad-mediano-plazo)
+      - [3. Recomendaciones de Negocio y Validación en Campo (Mediano y Largo Plazo)](#3-recomendaciones-de-negocio-y-validación-en-campo-mediano-y-largo-plazo)
 - [Video About-the-Team](#video-about-the-team)
       - [Información general y enlaces de publicación](#información-general-y-enlaces-de-publicación)
       - [Pauta de secuencias de contenido](#pauta-de-secuencias-de-contenido)
@@ -3511,15 +3517,48 @@ En esta sección se presenta y describe el **Video About-the-Product** de **Noxw
 ![about-the-product](resources/imgs/about-the-product.png)
 
 # Conclusiones 
-Identificación de un nicho desatendido y vulnerable: El proyecto identifica y atiende a un segmento de mercado que ha sido históricamente ignorado por las soluciones tecnológicas: los trabajadores de turnos diurnos y nocturnos y sus contactos de confianza. El análisis y las entrevistas iniciales recogen los riesgos de transitar de madrugada y el aislamiento social de los trabajadores nocturnos; estos hallazgos orientan la propuesta para distintos horarios laborales.
+### Conclusiones del Proyecto
 
-Solución integral y multifacética: Noxway no se limita a ser un simple botón de pánico, sino que propone un ecosistema tecnológico completo que aborda los principales puntos de dolor del usuario. Integra herramientas de seguridad activa (check-in de trayectos y alertas automáticas de posibles incidentes), inteligencia comunitaria (mapas de servicios 24h y reporte de zonas de riesgo) y monitoreo de la salud (bitácora de descanso y sueño).
+1. **Pertinencia del problema y validación de los segmentos objetivo (*5W+2H* y *Problem Statement*):**
+   * El diagnóstico inicial mediante *5W+2H* y las entrevistas de *Needfinding* confirmaron que los trabajadores de turnos diurnos, nocturnos y rotativos en Lima y Callao (seguridad privada, salud, reparto, *call centers* y limpieza), junto con sus contactos de confianza, constituyen un nicho desatendido que enfrenta vulnerabilidad en sus desplazamientos, baja visibilidad de establecimientos abiertos 24 horas e incertidumbre familiar durante las madrugadas.
+   * Las seis sesiones de validación con usuarios reales (**Luis Mendoza Miranda**, **Drago Duarte** y **Marco Antonio Quispe** en el Segmento 1; **Juan Gutiérrez**, **Ronald Ramírez** y **Roberto Carlos Fernández** en el Segmento 2) ratificaron que el *Problem Statement* formulado en el Capítulo I responde a necesidades reales y urgentes, destacando la rapidez del *check-in* de ruta, la visibilidad no invasiva del *Companion Portal* y la utilidad del mapa comunitario 24h.
 
-Diseño altamente centrado en el usuario (UX/UI): La aplicación de la metodología Lean UX garantizó que el diseño de la interfaz considere las limitaciones físicas y el entorno del usuario. Se concluye que la plataforma prioriza interacciones rápidas, simples y de baja fricción, lo cual es crítico para trabajadores que operan bajo fatiga extrema o que temen exponer su teléfono celular en calles desoladas y peligrosas.
+2. **Contraste de *Lean UX Assumptions*, *Hypothesis Statements* (`H1`–`H8`) y Criterios de Éxito:**
+   * **Hipótesis validadas a nivel cualitativo y funcional (`H1`, `H2`, `H3`, `H6`, `H7`, `H8`):** Los usuarios validaron la propuesta de baja fricción para iniciar trayectos seguros (`H1`), la búsqueda de farmacias/grifos con validación horaria nocturna (`H2`), la utilidad de las zonas de riesgo y la calificación de seguridad de rutas (`H3`, `H6`), el valor del monitoreo dedicado sin llamadas invasivas (`H8`) y el protocolo de alertas tempranas ante incidentes (`H7`). Asimismo, la evolución del Sprint 4 reforzó `H7` al incorporar **severidad de incidentes en tres niveles y despacho automático hacia la comisaría de Lima más cercana** vía `EmergencyServicesDirectory`.
+   * **Ajuste de alcance basado en priorización iterativa (`H4`):** En el Sprint 4, el equipo decidió retirar el módulo secundario de bitácora de descanso (*Sleep Wellness*) mediante la migración `V6` y refactorización en backend y frontend, reemplazándolo en el *dashboard* por el indicador clave de cobertura 24h. Esta decisión redujo la sobrecarga cognitiva de navegación y concentró la versión **`v1.1.0`** en los flujos de mayor criticidad para la seguridad del trayecto.
+   * **Brecha temporal frente a metas cuantitativas de negocio (`H5` y KPIs a 3–8 meses):** Las metas cuantitativas definidas en los *Business Outcome Assumptions* (por ejemplo, retención ≥ 60 % a 30 días, 500 suscripciones activas en 8 meses, renovación ≥ 70 % al tercer mes, ≥ 40 % de trayectos calificados y mediana ≤ 5 minutos de respuesta en piloto de 8 semanas) quedan técnicamente habilitadas con la arquitectura desplegada, pero su comprobación estadística definitiva requiere un despliegue piloto sostenido en producción con usuarios recurrentes.
 
-Arquitectura de software robusta y escalable: A nivel técnico, el proyecto exhibe una madurez arquitectónica estructurada a través de Domain-Driven Design (EventStorming) y el modelo C4. El sistema está correctamente modularizado en contextos de dominio claros, separando la gestión de trayectos seguros, la inteligencia de la comunidad, el bienestar del usuario y la gestión de suscripciones.
+3. **Diseño centrado en el usuario (UX/UI), Accesibilidad (`a11y`) e Internacionalización (`i18n`):**
+   * La aplicación del enfoque *Lean UX*, la arquitectura de información y las pautas de *Material Design* permitió construir una experiencia consistente entre la **Landing Page** y la **Web Application**, adaptada a escritorio, tableta y móvil.
+   * La inclusión de soporte bilingüe (`en_US` y `es_419`), modo oscuro para reducir fatiga visual en turnos nocturnos, atributos `WAI-ARIA` y enlace permanente a Términos de Servicio y Código de Ética (ACM/IEEE y CIP) cumplió con los requisitos de diseño inclusivo y ética profesional del proyecto.
 
-Modelo de negocio validado y sostenible: El proyecto concluye con una estrategia de monetización viable mediante un modelo de suscripción (Plan Centinela Pro y Cuadrilla Familiar) que ofrece beneficios colectivos tangibles. Al incluir descuentos negociados y seguros básicos de accidentes, Noxway supera la resistencia al pago de su segmento objetivo, al mismo tiempo que fomenta el crecimiento orgánico a través de un programa de referidos.
+4. **Madurez arquitectónica, Seguridad IAM y Calidad de Software (`v1.1.0`):**
+   * La solución evolucionó ordenadamente a lo largo de cuatro sprints: Landing Page estática (Sprint 1), aplicación web Angular con datos simulados (Sprint 2), backend RESTful en Java 21 / Spring Boot 3 bajo **DDD, CQRS y Arquitectura Hexagonal** con PostgreSQL y Docker (Sprint 3), y la activación completa de **IAM** en el Sprint 4 (tokens **JWT HMAC-SHA256** con JJWT, contraseñas cifradas con BCrypt, cadena de filtros Spring Security, `authGuard` e interceptor Bearer en Angular, más respuestas `401 Unauthorized` estandarizadas bajo **RFC 9457**).
+   * La disciplina colaborativa mediante **Discord**, **Trello**, **GitFlow** (`feature/*` → `develop` → `release/v1.1.0` → `main`), **Conventional Commits** y pruebas automatizadas en **JUnit** y **Vitest** aseguró la trazabilidad completa entre requisitos, diseño, código y despliegue continuo en Render, Clever Cloud, Firebase Hosting y GitHub Pages.
+
+5. **Sostenibilidad del modelo de negocio:**
+   * El modelo escalonado (*Essential*, *Centinela Pro*, *Cuadrilla Familiar*) respaldado por conciliación de pagos offline (`Yape`/`Plin`), control de unicidad de comprobantes, cupones de convenios 24h y programa de referidos ofrece una vía realista para monetizar un segmento sensible al precio.
+
+---
+
+### Recomendaciones
+
+Para continuar la maduración de **Noxway** tras el lanzamiento de la versión **`v1.1.0`**, se establecen las siguientes recomendaciones priorizadas:
+
+#### 1. Recomendaciones de Producto y Experiencia de Usuario (Corto Plazo — Cierre de Hallazgos Heurísticos)
+* **Atajos de rutas habituales en `Mi Trayecto` (Severidad 3 – Alta):** Permitir guardar pares frecuentes origen-destino (por ejemplo, *"Centro de Trabajo → Domicilio"*) para iniciar el *check-in* seguro en un solo toque al salir del turno.
+* **Mapa desplegable y alertas sonoras en el *Companion Portal* (Severidad 2):** Integrar un visor cartográfico Leaflet desplegable dentro de cada tarjeta de `Monitoreo en Vivo` y añadir un interruptor de alertas sonoras diferenciadas para inicio de ruta, demora, llegada segura y emergencia SOS.
+* **Evidencia fotográfica en `Comunidad` y depuración `i18n` completa (Severidad 1–2):** Habilitar carga opcional de imágenes comprimidas en publicaciones comunitarias con moderación previa, y garantizar que todas las etiquetas de enumeraciones (`DELIVERED`, `MOTORCYCLE`, `NIGHT`, `ROTATING`) pasen por los diccionarios de traducción.
+
+#### 2. Recomendaciones Técnicas y de Seguridad (Mediano Plazo)
+* **Fortalecimiento del ciclo de vida de sesiones IAM:** Incorporar *refresh tokens* con rotación, expiración configurable, bloqueo temporal ante intentos fallidos reiterados (*rate limiting*) y flujo de recuperación de contraseña verificado por correo electrónico (token temporal de un solo uso vía SMTP/API transaccional).
+* **Notificaciones en tiempo real y conectividad resiliente:** Integrar *WebSockets* o *Server-Sent Events (SSE)* para actualizar el mapa del *Companion Portal* sin recargas manuales, además de capacidades *Progressive Web App (PWA)* / *Service Workers* para guardar eventos de llegada o SOS en modo sin conexión y sincronizarlos al recuperar red.
+* **Despacho multicanal real y observabilidad:** Conectar el adaptador de notificaciones con proveedores productivos de WhatsApp Business API / SMS como respaldo ante fallos de datos móviles, e incorporar monitoreo centralizado (métricas de latencia, salud de PostgreSQL/HikariCP y trazas de alertas críticas).
+
+#### 3. Recomendaciones de Negocio y Validación en Campo (Mediano y Largo Plazo)
+* **Piloto controlado de 8 semanas en Lima Metropolitana:** Ejecutar una prueba piloto con al menos 50 trabajadores de seguridad/reparto y sus familiares para medir empíricamente los indicadores planteados en las hipótesis (`H1`–`H8`), especialmente tasa de retención a 30 días, porcentaje de rutas calificadas y tasa de falsos positivos en alertas automáticas.
+* **Pasarela de pagos automatizada y alianzas institucionales:** Complementar la conciliación offline (`Yape`/`Plin`) con pasarela de cobro recurrente automática y establecer convenios B2B con empresas de vigilancia, clínicas y flotas de reparto que financien el plan *Cuadrilla Familiar* para su personal.
+* **Expansión del directorio policial y cobertura nacional:** Ampliar la base de datos georreferenciada `EmergencyServicesDirectory` hacia distritos periféricos de Lima, Callao y otras regiones del país, integrando actualización periódica de horarios de farmacias, grifos y centrales de Serenazgo.
 
 # Video About-the-Team
 
