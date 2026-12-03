@@ -3533,9 +3533,9 @@ En la segunda parte, cada integrante del equipo brinda su testimonio individual 
 
 | Atributo | Detalle |
 | :--- | :--- |
-| **Nombre del archivo** | `upc-pre-202620-1asi0729-7793-noxway-about-the-team-sprint-3.mp4` |
-| **URL en YouTube (Landing Page)** | [https://youtu.be/YyL122SJDvk](https://youtu.be/YyL122SJDvk) |
-| **URL en Microsoft Stream** | [Ver video en Microsoft Stream](REEMPLAZAR_CON_TU_LINK_DE_STREAM) |
+| **Nombre del archivo** | `upc-pre-202620-1asi0729-7793-noxway-about-the-team-sprint-4.mp4` |
+| **URL en YouTube (Landing Page)** | https://youtu.be/YyL122SJDvk?si=X-Ty58K1FAX3HbsB |
+| **URL en Microsoft Stream** | https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241i469_upc_edu_pe/IQBobP5MUXk7T50q3KJLYoUfAfB5X7_LbKe6gJTnFuLgj3M?e=UoAiSv |
 | **Duración total** | `00:08:30` *(ajustar a la duración exacta del video)* |
 
 ![Cuadro representativo del Video About-the-Team](resources/imgs/video-about-the-team.png)
@@ -3543,9 +3543,9 @@ En la segunda parte, cada integrante del equipo brinda su testimonio individual 
 
 #### Pauta de secuencias de contenido
 
-A continuación, se detalla la pauta de secuencias de contenido del video indicando el tiempo de inicio (`hh:mm:ss`) de cada sección:
+A continuación, se detalla la pauta de secuencias de contenido del video indicando el tiempo de inicio de cada sección:
 
-| Tiempo de inicio (`hh:mm:ss`) | Sección / Secuencia | Contenido expuesto |
+| Tiempo de inicio | Sección / Secuencia | Contenido expuesto |
 | :--- | :--- | :--- |
 | `00:00:00` | **Introducción y presentación de Noctiva** | Presentación de la startup Noctiva, el propósito de la plataforma Noxway para trabajadores de turnos diurnos y nocturnos y sus contactos de confianza, y los objetivos del equipo. |
 | `00:00:45` | **Retrospectiva del Sprint 1: Elicitación, Diseño y Landing Page** | Evidencias de sesiones de trabajo en UXPressia, Miro y Figma; definición de requisitos, diseño de interfaz e implementación de la Landing Page con soporte de internacionalización (i18n) y accesibilidad (a11y). |
