@@ -2286,7 +2286,7 @@ El desarrollo se realizó utilizando un conjunto de lenguajes y entornos de prog
 | **PostgreSQL y Flyway** | Sistema gestor de base de datos relacional y herramienta de migraciones SQL versionadas (`V1` a `V5`). | https://www.postgresql.org/ |
 | **OpenAPI / Swagger UI** | Estándar y visor interactivo para documentar y probar los contratos RESTful del backend. | https://swagger.io/ |
 | **Docker** | Plataforma de contenedorización empleada para empaquetar el backend mediante un `Dockerfile` multi-stage (Maven + Eclipse Temurin 21). | https://www.docker.com/ |
-| **Visual Studio Code / JetBrains Toolbox** | Entornos de desarrollo (VS Code, IntelliJ IDEA) utilizados por los integrantes del equipo. | https://www.jetbrains.com/toolbox-app/ |
+| **JetBrains Toolbox** | Entornos de desarrollo (Webstorm, IntelliJ IDEA) utiliza~~dos por los integrantes del equipo. | https://www.jetbrains.com/toolbox-app/ |~~
 
 **Software Documentation**
 
@@ -2434,7 +2434,7 @@ Para publicar la Landing Page estática de Noxway se utilizó GitHub Pages direc
 
 1. **Contenedorización:** Se utiliza un `Dockerfile` multi-stage que compila el artefacto JAR con Maven + JDK 21 en la etapa de *build* y ejecuta la aplicación sobre una imagen ligera `eclipse-temurin:21-jre`.
 2. **Base de Datos:** Se aprovisiona una instancia PostgreSQL gestionada (Clever Cloud / Render), ejecutando automáticamente las migraciones Flyway al arranque y limitando el pool de conexiones HikariCP para ajustarse a las cuotas del plan cloud.
-3. **Publicación Continua:** Render monitorea la rama `main` del repositorio backend, construye la imagen Docker, inyecta las variables de entorno (`SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`, `APP_SECURITY_ENABLED`) y expone el API y Swagger UI en `https://noxway-backend.onrender.com/swagger-ui.html`.
+3. **Publicación Continua:** Render monitorea la rama `main` del repositorio backend, construye la imagen Docker, inyecta las variables de entorno y expone el API y Swagger UI en `https://noxway-backend.onrender.com/swagger-ui.html`.
 
 
 ## 5.2. Landing Page, Services & Applications Implementation. 
